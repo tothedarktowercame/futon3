@@ -18,7 +18,9 @@
     system invariants. Agents that violate the contract produce unverifiable
     changes.
 
-  + IF: The applicability scope of the pattern (see substructure).
+  + IF:
+    An agent — human, AI, or automated — is about to act on a futon system,
+    and the resulting work must stay auditable and attributable.
     + AGENT-TYPES:
       - Human agents: Follow contract via tools (CLI, IDE integration)
       - AI agents: Follow contract via prompts and guardrails
@@ -51,7 +53,11 @@
          - Proof path is replayable
          - Failed attempts also logged (for learning)
 
-  + HOWEVER: The structural tension above manifests in the following concrete shapes (see substructure).
+  + HOWEVER:
+    The easy ways to change a system skip the contract's steps: mutations
+    without attribution, changes without prior observation, commits pushed
+    through invariant violations, and edits made with no clocked session. Each
+    produces work that cannot be verified afterwards.
     + CONTRACT-VIOLATIONS:
       - Anonymous change: Mutation without agent attribution
       - Blind change: Mutation without observation

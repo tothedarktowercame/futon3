@@ -17,14 +17,21 @@
     meaningless. Durability is enforced via invariants (I0), not axioms.
     The axioms (A1-A5) are operational; durability is structural.
 
-  + IF: The applicability scope of the pattern (see substructure).
+  + IF:
+    A write is being made to persistent storage, and everything above the
+    storage layer stands on the promise that what was saved is what comes
+    back.
     + REQUIREMENTS:
       - Writes return success ONLY after durable storage confirms
       - Reads return ONLY data that is durably stored
       - No async-without-callback, no fire-and-forget
       - All failures throw, no silent logging
 
-  + HOWEVER: The structural tension above manifests in the following concrete shapes (see substructure).
+  + HOWEVER:
+    The easy write path is fire-and-forget: return success before
+    confirmation, catch the error and report partial success, or trust an
+    optimistic cache — each makes "write succeeded" mean less than durable
+    storage.
     + FAILURE-MODES:
       Storage unavailable -> 503 (service layer error)
       Write timeout -> 503 (service layer error)

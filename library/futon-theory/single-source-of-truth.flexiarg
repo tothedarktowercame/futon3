@@ -18,14 +18,20 @@
     maps to two UUIDs, which one is correct? The answer must be: this cannot
     happen. Identity invariants are enforced BEFORE write, not discovered after.
 
-  + IF: The applicability scope of the pattern (see substructure).
+  + IF:
+    An entity is being identified or looked up by its (source, external-id)
+    pair, and relations will be built on the identity that resolves.
     + REQUIREMENTS:
       - Every entity has exactly one UUID
       - (source, external-id) tuple maps to exactly one UUID
       - Duplicate external IDs rejected BEFORE write (not after)
       - Lookups with ambiguous matches throw, never silently pick one
 
-  + HOWEVER: The structural tension above manifests in the following concrete shapes (see substructure).
+  + HOWEVER:
+    The easy paths — silently picking the first match on an ambiguous lookup,
+    minting a new UUID when the external-id already exists, or using the
+    external-id as the UUID — create duplicates whose ambiguity propagates
+    into every relation built on them.
     + FAILURE-MODES:
       Duplicate external-id -> 409 (conflict)
       Ambiguous lookup -> 409 (conflict)

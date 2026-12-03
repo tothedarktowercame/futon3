@@ -19,7 +19,9 @@
     runtime state but never be captured, creating "ghost capabilities"
     that work but cannot be audited, replayed, or trusted.
 
-  + IF: The applicability scope of the pattern (see substructure).
+  + IF:
+    An interface loop has produced a functional gain — the system now works
+    better than before.
     + DELETION-REQUIREMENTS:
       To count as "deleted", gain must have:
       - Explicit REMOVE_GAIN event
@@ -33,7 +35,11 @@
       - Proof commit (durable, with tx-id)
       - Test coverage (verifies gain still works)
 
-  + HOWEVER: The structural tension above manifests in the following concrete shapes (see substructure).
+  + HOWEVER:
+    The gain lives in runtime state by default: it works, but nobody knows
+    why, a restart loses it, and persistence costs a genotype change, an
+    evidence chain, a proof commit and test coverage — so the easy outcome is
+    a ghost capability or "we'll capture it later".
     + ANTI-PATTERNS:
       - "It just started working" (ghost gain, no genotype)
       - "We'll capture it later" (procrastinated persistence)

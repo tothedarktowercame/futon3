@@ -18,7 +18,8 @@
     refuses to boot. Partial state creates subtle bugs that surface hours
     later, far from their cause. Integrity means: whole and consistent, or not.
 
-  + IF: The applicability scope of the pattern (see substructure).
+  + IF:
+    The system is starting up and rehydrating its persisted entities.
     + REQUIREMENTS:
       - Rehydration loads all entities or throws
       - No silent stubs, no placeholder values
@@ -26,7 +27,10 @@
       - Failure reports: what entity, what field, what was expected, what found
       - Relations verified to have valid endpoints
 
-  + HOWEVER: The structural tension above manifests in the following concrete shapes (see substructure).
+  + HOWEVER:
+    Partial data is tempting to tolerate: load what loads, stub what is
+    missing, skip what is corrupt, warn and continue — and the resulting
+    subtleties surface hours later, far from their cause.
     + FAILURE-MODES:
       Corrupt entity -> 500 ENTITY_CORRUPT (details: entity-id, field, error)
       Dangling relation -> 500 DANGLING_REFERENCE (details: relation-id, missing-target)

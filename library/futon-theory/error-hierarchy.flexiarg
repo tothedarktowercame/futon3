@@ -19,14 +19,20 @@
     hunting in the wrong codebase. Layer hierarchy ensures the true cause
     surfaces first.
 
-  + IF: The applicability scope of the pattern (see substructure).
+  + IF:
+    An error occurs anywhere in the layered stack and must be reported to
+    whatever is calling it.
     + REQUIREMENTS:
       - Each layer is a gate; failure stops propagation
       - Lower layers run before higher layers
       - Layer N errors must not be masked by Layer N+1 handling
       - Error context includes: layer, operation, entity ID, expected vs actual
 
-  + HOWEVER: The structural tension above manifests in the following concrete shapes (see substructure).
+  + HOWEVER:
+    Higher-layer handling easily masks the lower-layer cause: an auth failure
+    hides a storage failure, validations run before health checks, generic
+    handlers lose the layer context — and debugging goes to the wrong codebase
+    for hours instead of minutes.
     + FAILURE-MODES:
       Masked error: Auth failure hides storage failure -> bug takes hours to find
       Wrong layer: 400 when 503 is correct -> client retries uselessly

@@ -36,3 +36,8 @@
 
     + CHECK:
       Engaged when measurement, reporting, and design recommendations operate at the facet level matching the causal story, and aggregation is reserved for cases where the homogeneity assumption can be defended.  Failing when the document presents aggregate numbers (per-institution reach, programme-wide attendance, sector-level satisfaction) without checking whether the facets within those aggregates would point to different recommendations.
+
+  + BECAUSE:
+    Aggregating over unlike facets replaces the facet values with their blend:
+    two different facet structures can produce the same aggregate, so the
+    aggregate carries no information about which structure produced it.

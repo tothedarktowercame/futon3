@@ -39,3 +39,9 @@
 
     + CHECK:
       Engaged when the plan's decision-and-commitment structure is recoverable in fewer items than the calendar-grid version would suggest, and when each decision point has a named evidence-input, possible outcomes, and an abandon condition.  Failing when the count of bullets matches the count of calendar slots (or, more generally, when the item count is a property of the presentation format rather than of the underlying design).  Diagnostic question: if a reader saw only the section's headings and item counts, could they tell which moments are pivots and which are operational consequences?  If no, the plan is operating as an enumeration.
+
+  + BECAUSE:
+    A calendar grid imposes succession, and succession already orders the
+    items; the item count therefore follows the calendar's shape rather than
+    the design's, and where the decisions sit is invisible in a temporally
+    ordered list.

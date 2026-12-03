@@ -43,3 +43,9 @@
 
     + CHECK:
       Engaged when the section's edge set is visible as its own structural unit — a table, a labelled list, or a topology paragraph — and per-node descriptions carry only per-node identity work.  A skeptical reader scrolling the section can answer "how many typed edges does this design have, and what does each edge carry?" without aggregating across multiple paragraphs.  Failing when each node-paragraph ends in a hand-off-stack and the topology is only inferable by union.
+
+  + BECAUSE:
+    Distributing a graph's edges across per-node paragraphs leaves the edge
+    set existing only as a mental union the reader must perform; page-weight
+    scales with the node count, so the topology stays inferable rather than
+    visible.

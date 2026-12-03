@@ -35,3 +35,8 @@
 
     + CHECK:
       Engaged when: a reader scrolling the document or scanning the table of contents can correctly infer logical depth from formatting alone.  Failing when: two headings at the same logical depth are formatted differently, or two headings at different logical depths look the same.
+
+  + BECAUSE:
+    The reader's only signal for a heading's logical depth is its format; with
+    mixed styles at the same depth, format differences are read as hierarchy
+    differences, and the intended skeleton and the visible one part ways.

@@ -44,3 +44,9 @@
 
     + CHECK:
       Engaged when paragraph count matches typed-claim count (for paragraphs carrying scenarios, findings, or cases) and any prose-figure correspondence is exhibitable by 1:1 alignment.  A skeptical reader can count claims by counting paragraphs.  Failing when a sentence announcing "N scenarios" is followed by fewer than N paragraphs, or when an em-dash inside a paragraph is doing paragraph-break work.
+
+  + BECAUSE:
+    A reader skimming by paragraph takes each paragraph as one unit of
+    argument; a claim-count carried by em-dashes and semicolons is invisible
+    to that reader, and N panels beside N-1 paragraphs breaks where alignment
+    is expected.

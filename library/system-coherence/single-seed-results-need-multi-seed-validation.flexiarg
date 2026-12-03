@@ -40,3 +40,10 @@
 
     + CHECK:
       Engaged when every per-parameter contrast in the simulation's reportable output appears with a cross-seed mean and CI, the seed range used is documented, and contrast claims are made only when CIs do not overlap.  Failing when single-seed numbers appear in tables or text without variance disclosure, or when contrast claims are stated without checking whether the difference survives multi-seed averaging, or when the simulation's seed-reset discipline cannot be verified by reading the code.
+
+  + BECAUSE:
+    A stochastic simulation draws one trajectory from a distribution of
+    possible trajectories per seed, so a contrast between two single
+    trajectories can arise from where each landed in that distribution; and a
+    same-seed rerun reproduces the same trajectory, which establishes
+    determinism, not generality.

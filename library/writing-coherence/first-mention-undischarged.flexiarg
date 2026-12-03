@@ -34,3 +34,9 @@
 
     + CHECK:
       Engaged when: at every named-entity first mention, the reader can state what the entity is from the text adjacent to that first mention.  Failing when: the reader has to scan ahead, look up an acronym table, or carry an unresolved name through subsequent paragraphs.
+
+  + BECAUSE:
+    The reader processes each page with whatever understanding they hold at
+    that moment: a term's later definition changes nothing about the pages
+    already read under an unresolved name, and the unresolved name does work
+    in every one of them.

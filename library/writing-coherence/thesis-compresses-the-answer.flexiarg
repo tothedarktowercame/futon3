@@ -28,3 +28,8 @@
     + CHECK:
       Engaged when: given the thesis alone, a reader could predict which points the answer makes, and every key point in the inventory is reached by the thesis.  Failing when: (a) a key point is reached by nothing at the top, (b) the thesis claims something no later sentence carries, or (c) removing the thesis would leave the answer's argument unchanged.
       **Compression test:** write the answer's key points as a list without looking at the thesis, then check each against it.  Matching shared words only proposes a reach; the writer decides.
+
+  + BECAUSE:
+    A general sentence survives cuts that specific sentences do not — it seems
+    to cover more, so it is kept — and once at the top it reads as a thesis,
+    so the reader expects the answer to unpack it and finds another argument.

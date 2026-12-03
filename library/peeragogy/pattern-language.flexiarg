@@ -34,3 +34,10 @@
 
     + CHECK:
       Engaged when: a new contributor can use the patterns to design a peer-learning experience by composition, without re-deriving each decision from first principles.  Failing when: each design starts over; patterns are cited individually but never combined.
+
+  + BECAUSE:
+    A collection of named patterns composes into designs only if its entries
+    share a granularity and refer to one another; adding an entry costs a
+    catalogue nothing, but costs a language sizing and cross-referencing
+    decisions, so unconstrained growth and compositional structure pull
+    against each other.

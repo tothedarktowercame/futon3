@@ -33,3 +33,8 @@
 
     + CHECK:
       Engaged when: every sentence in a paragraph adds a claim, mechanism, consequence, or precondition not present in the preceding sentences.  Failing when: consecutive sentences map, under paraphrase, to the same underlying assertion.
+
+  + BECAUSE:
+    A restatement changes the words and not the claim: the paragraph's total
+    content stays what the first sentence said, and a reader who tracks claims
+    sentence by sentence finds nothing added.

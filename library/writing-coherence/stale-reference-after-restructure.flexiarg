@@ -37,6 +37,12 @@
     + CHECK:
       Engaged when no downstream reference points at an element that has been removed, renamed, or moved without being updated.  Failing when grepping for a removed element returns hits in sections other than the one where the removal happened.
 
+  + BECAUSE:
+    A reference's correctness lives in what it points at, not in its wording:
+    after a restructure the sentence reads exactly as before while its
+    referent has moved or vanished, and local re-reading checks only the
+    sentence.
+
   + NEXT-STEPS:
     - Validate the system-level analogue when a documented use-case becomes available.  The principle plausibly extends from documents to systems: when a system is restructured (a service decommissioned, an interface renamed, a role redistributed), every downstream dependency becomes a candidate for staleness, and the same audit discipline applies.  Confirming the analogue requires concrete cases of system restructure and dependency-staleness; without those, the analogue is conjectural and should not be promoted to `system-coherence` on speculation (per `system-coherence/argue-empirically-not-persuasively`: a pattern must follow from a use-case, not be speculated forward).
     - If the system-level analogue is later validated, draft `system-coherence/audit-downstream-dependencies-after-restructure` with concrete failure-modes drawn from the validating cases.

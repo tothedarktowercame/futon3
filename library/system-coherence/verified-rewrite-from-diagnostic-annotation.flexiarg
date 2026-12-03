@@ -82,3 +82,9 @@ The entity-level decomposition treats the affected paragraph as a typed open cov
 
     + CHECK:
       Engaged when every closed diagnostic has a complete f:(A, B) → C trace including composition-id, augmentation if any, invariant-delta, and verification status.  A skeptical reader can inspect any closed annotation and reconstruct (i) what the original typed problem was, (ii) what rewrite plan was applied, (iii) what typed property the rewrite preserved or strengthened.  Failing when closure records the textual change but not the structural transformation — i.e., when "fixed" cannot be distinguished from "fixed in a way that compensates for the cost it imposed elsewhere."
+
+  + BECAUSE:
+    Every textual change either updates the typed annotation graph or leaves
+    it stale — there is no neutral edit — and a change that closes one
+    diagnostic can open another, so an unverified rewrite's effect on the
+    graph it sits in is unknown until the invariants are recomputed.

@@ -13,6 +13,16 @@
 
   + context: Agency is the messaging and coordination backbone for all futon agents (human and AI). It routes bells (async), whistles (sync), manages agent registration, and bridges to IRC/MUSN/forum. An audit revealed: 20+ silent error catches, three independent routing tiers with no consistency, unbounded state atoms, no delivery guarantees, and no specification. Features built on Agency (standup, PAR sessions, pair programming) inherit all of these deficiencies.
 
+  + IF:
+    You are building features on a shared messaging and coordination backbone
+    whose guarantees every feature built on it inherits.
+
+  + HOWEVER:
+    The backbone was built without a specification: audits find 20+ silent
+    error catches, three inconsistent routing tiers, unbounded state atoms,
+    and no delivery guarantees — and every feature built on Agency inherits
+    these deficiencies.
+
   + THEN: Operate an explicit move on the named axis (see substructure below); steward the pattern against the declared discipline.
     + INVARIANT-SET:
 

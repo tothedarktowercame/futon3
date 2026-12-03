@@ -27,6 +27,11 @@
       the norm power collapses to the same power law with exponent scaled by
       p or q.
 
+  + HOWEVER:
+    Reasoning about `eLpNorm` directly buries the mathematical content — the
+    exponent threshold — under coercion, index-shift, and indicator
+    bookkeeping that the MemLp layer forces.
+
   + THEN:
       (a) `rw [← integrable_norm_rpow_iff hmeas (by ... ofReal ≠ 0) (by simp)]`.
       (b) Discharge `(ENNReal.ofReal p).toReal = p` via `simp [hp.le]` with

@@ -17,6 +17,11 @@
     polynomial, while the desired description asks for square-root generators
     and no library theorem constructs those generators in the arbitrary model.
 
+  + HOWEVER:
+    No library theorem constructs square-root generators in the arbitrary
+    splitting-field model — the roots are available, but the radicals the
+    desired description asks for are not handed over.
+
   + THEN: Use `IsSplittingField.splits` and `Splits.exists_eval_eq_zero` to
     choose a root `x`. Prove `x != 0` from the constant coefficient. Rearrange
     the root equation into an identity for `x⁻¹`; for a reciprocal quartic

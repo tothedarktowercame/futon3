@@ -21,7 +21,7 @@
       - Label over-firing: "new pattern" on 95% of asks; "correction" on 88% — the signal drowns in false positives.
       - Off-spec creep: even after blocking discourse verbs, arbitrary near-synonyms slip in (resume/pair/draft/continue) — a blocklist is not an allowlist.
 
-    + THEN:
+  + THEN:
     (1) Give the field an ALLOWLIST — the downstream vocabulary — and instruct: pick the closest member, or a sentinel ("none") if none applies; do NOT invent a paraphrase. (2) For a rare label, make the DEFAULT the common case (reach/[]), state a frequency anchor ("fewer than 1 in 5"), and require BOTH sides be nameable before firing (what was proposed AND what is wanted instead). (3) Reinforce with few-shot NEGATIVES ([[data-mining/golden-is-curated-not-raw]]). (4) GATE it with an allowlist check, not just a blocklist ([[data-mining/gates-as-code]]).
 
   + BECAUSE:

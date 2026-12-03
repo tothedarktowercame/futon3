@@ -12,6 +12,10 @@
   + context: A coordinate represents the same geometric point by two boundary
     values, so a closed-endpoint range lemma fails exactly at the wraparound.
 
+  + IF:
+    A coordinate represents the same geometric point by two boundary values,
+    so a closed-endpoint range lemma fails exactly at the wraparound.
+
   + HOWEVER: First verify the failure is representational. A genuine discontinuity
     or wrong endpoint value cannot be repaired by splitting the proof.
 

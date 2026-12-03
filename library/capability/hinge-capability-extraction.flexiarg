@@ -22,6 +22,24 @@
     from an operator capability shift. A block with no attributed voices
     is a surfaced parse error, not a silent no-shift.
 
+  + IF:
+    Capability tags are being extracted from hinge-log blocks.
+
+  + HOWEVER:
+    Agent commentary and operator turns are different evidence types, and the
+    pre-attribution whole-block miner assigned tags from shared prose — four
+    capabilities to all 5 M-daily-scan hinges — because keyword triggers fired
+    on agent text.
+
+  + THEN:
+    Split each hinge into agent-view and operator-turn entities and tag per
+    attributed voice, matching keywords only in a capability-claim context and
+    defaulting to no-shift otherwise; a block with no attributed voices is a
+    surfaced parse error, not a silent no-shift.
+
+  + BECAUSE:
+    Without voice separation, agent prose contaminates every operator reading.
+
   + contrast: The pre-attribution miner tagged whole blocks. It
     assigned four capabilities to all 5 M-daily-scan hinges and six to
     all 9 M-trip-journal hinges because shared hinge prose and agent

@@ -17,6 +17,11 @@
     packaged theorem directly turns this decomposition into the indexed ambient
     basis required by the goal.
 
+  + HOWEVER:
+    No packaged theorem directly turns the iSupIndep/top decomposition into
+    the indexed ambient basis required by the goal — the per-summand bases,
+    the direct-sum basis, and the equivalence must be assembled by hand.
+
   + THEN: Let `bp i := Module.Free.chooseBasis K (p i)` and use
     `DFinsupp.basis bp` for a basis of `Π₀ i, p i`. Map that basis through
     `h_indep.linearEquiv h_top`. If the goal fixes another finite basis index type,

@@ -22,6 +22,25 @@
     and 20 no-shift tags has a different profile from one with 3 strong
     and 5 no-shift, even though both have "3 pattern-articulation."
 
+  + IF:
+    Mission capability must be compared across missions, and the raw material
+    available is tag-activation counts from hinge logs.
+
+  + HOWEVER:
+    Raw tag-activation counts measure recording cadence, not capability
+    development, and a miner without confidence levels and a baseline fires a
+    tag on every input.
+
+  + THEN:
+    Express a mission's capability signature as a typed feature map —
+    {capability-dimension × {channel × confidence}} — normalised by baseline
+    frequency, with the no-shift dimension as the denominator.
+
+  + BECAUSE:
+    If you cannot distinguish signal from baseline, your observation is noise;
+    the no-shift denominator is what separates strong tags from weak and from
+    baseline.
+
   + contrast: The meme miner assigned tags without confidence levels
     and without a baseline. Every input produced a tag. The typed-
     observation discipline says: if you cannot distinguish signal from

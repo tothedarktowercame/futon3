@@ -38,3 +38,16 @@
       is short, elementary, and exactly what the boundary regularity is for.
       The sequence must stay inside the covered arc for every n, not merely
       tend into it, or the per-point bound has nothing to attach to.
+
+  + THEN:
+    Case-split the frontier by trichotomy on the sign of the covered
+    condition, dispose of the covered arcs directly, and for each leftover
+    point build an explicit sequence inside a covered arc approaching it;
+    compose the continuous-on hypothesis with the sequence, take norms, and
+    conclude the bound at the missing point by le_of_tendsto.
+
+  + BECAUSE:
+    The uncovered points are closed by continuity: a bound that holds on a
+    dense subset of the frontier and survives limits holds at the missing
+    points too, because a continuous function cannot jump at a point its
+    covered arcs approach.

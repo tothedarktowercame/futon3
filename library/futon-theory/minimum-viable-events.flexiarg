@@ -17,7 +17,10 @@
     too many create noise and performance drag. A5 defines the threshold:
     log what's needed for proof paths, no more.
 
-  + IF: The applicability scope of the pattern (see substructure).
+  + IF:
+    Event logging must leave enough trail that a proof path can be
+    reconstructed after the fact — intent, action, outcome, responsibility,
+    and failure context.
     + MINIMUM-VIABLE-SET:
       - Session boundaries (CLOCK_IN, CLOCK_OUT)
       - State changes (APPLY_CHANGE, PROOF_COMMIT)
@@ -30,6 +33,12 @@
       - Keystroke-level interactions
       - Read operations that don't influence changes
       - Internal system state transitions
+
+  + HOWEVER:
+    Both directions fail: too few events lose the audit trail, too many create
+    noise, storage drag, and unreadable logs where the signal can't be found.
+    Neither "log everything" nor "log keystrokes just in case" meets the
+    sufficiency test.
 
   + THEN: Operate an explicit move on the named axis (see substructure below); steward the pattern against the declared discipline.
     + AXIOM-STATEMENT:

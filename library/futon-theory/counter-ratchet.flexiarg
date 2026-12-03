@@ -17,7 +17,15 @@
     no longer exist. The counter-ratchet maintains baselines for critical
     counts and alerts when they decrease without explanation.
 
-  + HOWEVER: The structural tension above manifests in the following concrete shapes (see substructure).
+  + IF:
+    Critical entity and relation counts must be watched so that data loss is
+    caught before it becomes silent and durable.
+
+  + HOWEVER:
+    Data loss is gradual and silent: 14 -> 13 -> 12 -> ... -> 4, and each
+    small drop reads as noise, so the easy response — "probably fine," or
+    resetting the baseline, or counting only totals, or checking after commit
+    — lets it pass.
     + FAILURE-MODES:
       Silent data loss -> Detected by count drop
       Corrupt rehydration -> Detected by startup count check

@@ -19,7 +19,15 @@
     problem. Stop-the-line halts destructive operations while keeping
     diagnostic operations available.
 
-  + HOWEVER: The structural tension above manifests in the following concrete shapes (see substructure).
+  + IF:
+    An invariant check fails during live operation, and production writes must
+    not continue over the failure while diagnosis happens.
+
+  + HOWEVER:
+    The pressure runs the other way: force-pushing changes despite violations,
+    disabling the checks to "get things working," logging the violation and
+    continuing anyway. Each kept write compounds the problem — one write to
+    corrupt storage can cascade into many.
     + ANTI-PATTERNS:
       - Force-pushing changes despite violations
       - Disabling invariant checks to "get things working"

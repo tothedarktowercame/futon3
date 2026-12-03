@@ -17,6 +17,17 @@
     theory constrains pattern development just as patterns constrain code.
     This recursive structure is what makes the framework self-applicable.
 
+  + IF:
+    Domain-specific patterns — storage, network, simulation — must emerge
+    under shared foundational guarantees so the stack stays coherent across
+    domains.
+
+  + HOWEVER:
+    Without the theory acting as a constraint, each domain reinvents its
+    constraints ad-hoc, and a pattern that happens to violate an axiom or
+    invariant cannot be detected: it fails silently rather than failing to
+    "type check" against the theory exotype.
+
   + THEN: Operate an explicit move on the named axis (see substructure below); steward the pattern against the declared discipline.
     + FUTON-THEORY-AS-EXOTYPE:
       The theory patterns define allowable shapes for domain patterns:

@@ -19,7 +19,16 @@
     better evidence becomes available. Retrospective stability asks: will the
     work we do today survive tomorrow's improvements?
 
-  + HOWEVER: The structural tension above manifests in the following concrete shapes (see substructure).
+  + IF:
+    Work done today must survive tomorrow's improvements — new patterns,
+    stronger invariants, better evidence — rather than be rewritten under
+    them.
+
+  + HOWEVER:
+    The cheap paths are exactly the unstable ones: hardcoded assumptions,
+    implicit invariants, special-case edge logic, reliance on current system
+    limitations. None of these fails today, so instability is invisible until
+    the refactor arrives, and the cost is paid later, with interest.
     + INDICATORS-OF-INSTABILITY:
       - Hardcoded assumptions that may not hold
       - Implicit invariants not formally stated

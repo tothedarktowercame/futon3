@@ -17,12 +17,22 @@
     preconditions and postconditions. The protocol ensures every change follows
     the same defensible path from intent to durable proof.
 
-  + IF: The applicability scope of the pattern (see substructure).
+  + IF:
+    A session is about to change durable state, and the change must follow one
+    defensible path from declared intent to durable proof rather than happen
+    as unstructured mutation.
     + MINIMUM-VIABLE:
       Not every session needs all events. A5 (Minimum Viable Events) allows:
       - Read-only session: CLOCK_IN -> OBSERVE -> CLOCK_OUT
       - Quick fix: CLOCK_IN -> OBSERVE -> APPLY -> VERIFY -> COMMIT -> CLOCK_OUT
       The protocol is the maximum; subsets are valid for simpler operations.
+
+  + HOWEVER:
+    Unstructured change is unauditable change: when something breaks there is
+    no story of how it happened. But the full eight-event sequence is heavy
+    for a read-only or quick-fix session, so the easy shortcut — skipping
+    events — is exactly what destroys the audit trail the protocol exists to
+    keep.
 
   + THEN: Operate an explicit move on the named axis (see substructure below); steward the pattern against the declared discipline.
     + BRANCHING:

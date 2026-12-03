@@ -16,7 +16,15 @@
   + context: The proof path is the core unit of work in futon theory. It embodies
     the Curry-Howard correspondence: programs are proofs of their specifications.
 
-  + HOWEVER: The structural tension above manifests in the following concrete shapes (see substructure).
+  + IF:
+    Every change in the stack must be traceable from intent to outcome, with a
+    clear source and owner for each event and verified evidence for each step.
+
+  + HOWEVER:
+    The protocol assumes a single-writer linear chain, and reality doesn't:
+    concurrent writers collide, APPLY_CHANGE partially succeeds, and failed
+    paths retry — none of which the plain chain accommodates without conflict
+    detection, rollback, or a repair path.
     + CONCURRENCY-AND-PARTIAL-FAILURE:
       This protocol assumes a single-writer linear chain. Open constraints:
       - Concurrent writers: Requires conflict detection at APPLY_CHANGE or

@@ -20,6 +20,17 @@
     the minimal sequence of operations that moves from intent to verified
     outcome while maintaining auditability.
 
+  + IF:
+    A change must get from a well-defined intent to a verified claim with
+    durable proof, and the path it leaves behind will be maintained and
+    debugged by others.
+
+  + HOWEVER:
+    Complexity is cost: every extra step is a potential failure point and a
+    debugging surface, so padding the path is not free. But real sessions
+    deviate through exploration and false starts, so the geodesic can only be
+    extracted retrospectively, not simply executed.
+
   + THEN: Operate an explicit move on the named axis (see substructure below); steward the pattern against the declared discipline.
     + APPLICATION:
       - Pattern selection: Choose patterns that shorten the geodesic

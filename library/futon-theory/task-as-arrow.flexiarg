@@ -20,6 +20,17 @@
     METHOD — give me any proof of A, and I construct a proof of B. This is
     not analogy. It is structural identity between tasks and arrows.
 
+  + IF:
+    A task is declared to the pipeline and the pipeline must decide whether it
+    is valid, and compose many such tasks into one chain from raw request to
+    durable evidence.
+
+  + HOWEVER:
+    The usual description — "do X" — is descriptive, not constructive: writing
+    code produces an artifact, not a proof, and a task whose start state is
+    assumed rather than proven, or whose output is an artifact rather than
+    code + tests + VERIFY + PROOF_COMMIT, breaks the composition downstream.
+
   + THEN: Operate an explicit move on the named axis (see substructure below); steward the pattern against the declared discipline.
     + BHK-ARROW-SEMANTICS:
       In BHK proof theory:

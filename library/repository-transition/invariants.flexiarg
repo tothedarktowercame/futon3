@@ -8,6 +8,18 @@
 
 ! conclusion: Role × Value invariants that must be preserved in transformation
 
+  + IF:
+    A transformation is about to change the repository's infrastructure, and
+    some things must be deliberately carried through the change rather than
+    rediscovered afterwards.
+
+  + HOWEVER:
+    The stakeholders the invariants serve are heterogeneous — depositors,
+    archivists, and students need different workflows, object types,
+    permissions, and metadata — so preservation cannot mean one uniform shape.
+    The four lemmas must each hold across all of those instantiations at once,
+    which is exactly what a redesign under pressure is tempted to sacrifice.
+
   + THEN: Operate an explicit move on the named axis (see substructure below); steward the pattern against the declared discipline.
     + lemma: Infrastructure must support plural forms of visibility and contribution.
 

@@ -22,7 +22,17 @@
     The obstacles are not failures of technique but consequences of the parameter
     value itself.
 
-  + HOWEVER: The structural tension above manifests in the following concrete shapes (see substructure).
+  + IF:
+    Two parts of a proof impose conflicting requirements on a shared parameter
+    — a construction that cleanly discharges one obligation locks in a
+    parameter value that blocks the other.
+
+  + HOWEVER:
+    The obstacle is a consequence of the parameter value itself, not a failure
+    of technique, so pushing harder inside the current construction cannot fix
+    it — and the tension may be intrinsic, in which case every construction
+    satisfying one obligation forces the conflict, and forcing compatibility
+    is impossible.
     + FAILURE-MODES:
         - The tension is intrinsic: every construction that satisfies A forces X.
           This is a structural impossibility result — record it.

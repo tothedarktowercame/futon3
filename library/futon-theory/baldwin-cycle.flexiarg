@@ -19,7 +19,17 @@
     adaptation becomes compile-time structure. This is how systems accumulate
     capability without losing auditability.
 
-  + HOWEVER: The structural tension above manifests in the following concrete shapes (see substructure).
+  + IF:
+    A system must accumulate capability from what it learns at runtime, and
+    that accumulation must stay auditable rather than evaporate with the
+    session.
+
+  + HOWEVER:
+    Each single move fails on its own: learning without assimilating leaves
+    ghost capabilities that cannot be replayed; assimilating without
+    canalizing lets complexity creep; canalizing before exploration is done
+    locks in the wrong success. The easy routes all break one of accumulate,
+    replay, or cheapness.
     + ANTI-PATTERNS:
       - Learning without assimilating (ghost capabilities, unreplayable)
       - Assimilating without canalizing (complexity creep, unstable)

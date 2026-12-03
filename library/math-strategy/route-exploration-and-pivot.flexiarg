@@ -20,7 +20,15 @@
     first approach until it either works or exhausts your patience — but this
     ignores structural information that a quick survey would reveal.
 
-  + HOWEVER: The structural tension above manifests in the following concrete shapes (see substructure).
+  + IF:
+    A proof step admits several distinct candidate approaches, the obligation
+    is significant, and choosing the wrong route wastes substantial effort.
+
+  + HOWEVER:
+    The natural impulse is depth-first: pursue the obvious approach until it
+    works or exhausts patience, which ignores the breadth information a quick
+    survey would reveal. And once effort is invested, sunk-cost pursuit
+    refuses to abandon blocked routes even after the blockage is known.
     + FAILURE-MODES:
         - All approaches are blocked. This is a legitimate outcome — the pattern
           then outputs "no known approach works" as a structural result (see

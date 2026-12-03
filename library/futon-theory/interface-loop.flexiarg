@@ -19,6 +19,16 @@
     training phase, Baldwin cycles run at each interface, accumulating
     improvements incrementally.
 
+  + IF:
+    A layered system should accumulate improvement at every layer boundary
+    rather than rely on one global optimization pass.
+
+  + HOWEVER:
+    Global optimization is expensive and opaque, but local exploration at an
+    interface must stay inside that interface's exotype constraints — signal
+    shapes, type contracts, resource bounds — or the boundary the loop is
+    supposed to strengthen gets violated by the loop itself.
+
   + THEN: Operate an explicit move on the named axis (see substructure below); steward the pattern against the declared discipline.
     + COMPOSABILITY:
       Same InterfaceLoop structure works at:

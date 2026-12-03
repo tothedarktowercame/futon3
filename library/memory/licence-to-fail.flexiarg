@@ -35,3 +35,10 @@
       - a probe report claiming a diagnostic is sufficient, from a run where nothing failed, is inadmissible as evidence for that claim
       - record whether the runner was cold; a warm runner's success is not a cold-start certificate
       - serves capability-proof-memory-system nodes M1 and M4 — several of that day's recorded `recall-empty` and refused writes were affordance defects, not retrieval failures
+
+  + BECAUSE:
+    A runner with no way to report failure completes the task anyway — from
+    earlier in its session, from the repo, or from a guess — and a success
+    produced that way looks exactly like one the error's information produced;
+    the two routes cannot be told apart in the report unless the report has a
+    place to say "I could not determine the fix".

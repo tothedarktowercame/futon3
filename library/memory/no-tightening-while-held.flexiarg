@@ -33,3 +33,9 @@
       - a schema-narrowing diff must list the re-validation sites it was checked against
       - after any shape change, resolve and exercise the affected path in the SERVING process before declaring it done
       - serves capability-proof-memory-system node M6; the governance node's strength is that gates are mechanical, which is exactly why changing one is a live-system operation
+
+  + BECAUSE:
+    A record is validated under whatever schema is current at the moment of
+    validation, not the schema it was written under, and held records are
+    re-validated downstream by tools their author never sees — so a narrowing
+    reaches back in time and makes state that was legitimately accepted fail.

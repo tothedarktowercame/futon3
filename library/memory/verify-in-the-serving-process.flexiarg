@@ -33,3 +33,9 @@
       - a verification step whose command spawns a new process does not count as deployment evidence
       - the check must be of the form `(boolean (resolve 'the.ns/the-new-fn))` evaluated in the serving process
       - candidate instrument (specified 2026-08-04, unbuilt): a `:namespace-drift` key in `boot-context` comparing on-disk source mtimes against the baseline captured at load, restricted to `futon*` namespaces — surfacing drift, never auto-reloading
+
+  + BECAUSE:
+    A process behaves according to the code it loaded, not the code on disk;
+    a fresh process reads from disk and so always sees the committed fix, while
+    the long-lived process keeps serving the version it loaded, and nothing in
+    either process reports that the two differ.

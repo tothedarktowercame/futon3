@@ -7,10 +7,16 @@ could always refactor or grow the total number ... that's the nature of a cascad
 three layers. The paper will focus on the WM side, but even so it might be useful to think
 at the full 3 x 20 scale as we think about what Cascade Live represents."
 
+The form follows Joe's of 2026-11-23: for each R-node a general pattern that holds for any
+kind of agent, then the system's reading of it. An earlier file in that form,
+`~/notes/claude-14/plop-patterns-draft.md`, holds Joe's R2 and a draft R1 by claude-14 for
+him to rework.
+
 This file is one draft to be corrected in one pass. It is not yet twenty library files.
 
-- **Whose words.** The four lines of each pattern are claude-27's compression of the long
-  pattern named as its source, except B1, whose THEN and BECAUSE follow Joe's sentence
+- **Whose words.** P1 is Joe's own pattern for R2, as he wrote it on 2026-11-23. The four
+  lines of each other pattern are claude-27's compression of the long pattern named as its
+  source, except B1, whose THEN and BECAUSE follow Joe's sentence
   ("we want to understand causal trends, in particular, which ones apply; and to notice
   that there are causal trends in the way the system itself develops").
 - **The three layers** are the three regions of the Cascade Live page: the War Machine,
@@ -26,11 +32,24 @@ This file is one draft to be corrected in one pass. It is not yet twenty library
 
 ## Perceive (Cascade Live room: Notice)
 
-### P1. One typed observation (R2, `structured-observation-vector`)
-- IF the machine decides from what tools, traces and people report,
-- HOWEVER reports arrive in different forms and cannot be set side by side,
-- THEN put each tick's observations into one typed vector,
-- BECAUSE only like can be compared with like from one tick to the next.
+### P1. Observation (R2, `structured-observation-vector`)
+- IF the outside world exists
+- HOWEVER one cannot perceive it directly
+- THEN structure one's thinking and actions according to structured 'observations' or
+  'interpretations'
+- BECAUSE these sensory channels intermediate between outside reality and consciousness
+  in consistent ways
+
+These four lines are Joe's, 2026-11-23, kept as he wrote them
+(`~/notes/claude-14/plop-patterns-draft.md`, which also holds claude-14's footnotes for his
+next pass). His later additions, to fold in when he reworks it: the observation "needs
+contextualisation through, e.g., risk, or the path-specific policy that formed the
+observation in order to mean anything usable" (2026-11-24); reading "constructs not only
+what there is to measure but the paradigm of measurement. So, 'nothing in the fridge' is a
+measurement that is only meaningful to someone who is hungry or planning in advance"; and
+"the facts themselves are recruited by the concern" (both 2026-12-02). The compression that
+stood here before, for comparison: one typed vector per tick, because only like can be
+compared with like.
 
 War Machine: the observation vector of a tick. FUTON: entries in the evidence store, typed
 by kind (a turn, a commit, a test warrant). Organisation (their words, in part): their loop starts at "Notice": "Start with real friction in our own work as builders on the frontier". The page does not say what form a noticed friction is written in. Question Q-P1.

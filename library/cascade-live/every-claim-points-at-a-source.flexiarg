@@ -1,0 +1,28 @@
+@flexiarg cascade-live/every-claim-points-at-a-source
+@title Every Claim Points At A Source, And A Missing Source Is Shown As A Gap
+@keywords source, gap, lexicon, description, drift, to-fill-in
+@audience builders and readers of Cascade Live
+@tone technical
+@style pattern
+@status draft 2026-12-04 (claude-27; seed of the cascade-live language, read off the page's third statement and its gap counts; not yet recruited or tested)
+@references [cascade-live/no-work-done-on-its-authors-word]
+@violation-signature a sentence on the page with nothing behind it; a gap closed by rewording; a count of gaps that falls without a source having been added.
+! conclusion: Say only what a source shows, link it, and leave what has no source visible and counted.
+
+  + context: A readable account of a running system is kept for people who will not read the code.
+
+  + IF:
+    Readers are to rely on the account.
+
+  + HOWEVER:
+    Prose is cheap to write and drifts from the running thing, and an account with holes in it looks unfinished.
+
+  + THEN:
+    Generate the account from sources; give each claim a link to what defines it; where there is no source, show the gap in place and count it. A checker reads the page against its sources.
+
+  + BECAUSE:
+    A shown gap is a row someone can close; a smoothed-over gap is a false statement nobody will find.
+
+  + evidence: substrate-2 "links each to the source code that defines it in full"; the page's "To fill in" count (125 on 2026-12-03) and the room "What nobody can do yet"; the War Machine quarter sorts its joins into made, half made, and not made in the Lean model.
+
+  + counts-against: a claim on the page that the checker passes and a reader finds false.

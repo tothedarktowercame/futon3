@@ -1,0 +1,28 @@
+@flexiarg cascade-live/unattended-work-waits-at-a-named-point
+@title Unattended Work Waits At A Named Point For The Operator's Say
+@keywords autonomy, operator, park, hold, admission, authority
+@audience agents and operators working in FUTON
+@tone technical
+@style pattern
+@status draft 2026-12-04 (claude-27; seed of the cascade-live language; the page does not state this tension, it is read off the practice; not yet recruited or tested)
+@references [cascade-live/record-at-the-act]
+@violation-signature an agent that goes silent while waiting; an agent that proceeds past a decision that was the operator's; a hold that nobody can find the reason for.
+! conclusion: Let the machine work without the operator, and make every place where it must wait for the operator a named, visible point with a recorded reason and a way to resume.
+
+  + context: Agents and the War Machine can carry work forward at hours when the operator is absent.
+
+  + IF:
+    The aim is work completed while the operator is away.
+
+  + HOWEVER:
+    Some actions are the operator's to decide (what may be added to the code home, whether the machine may click, what is said in public), and an agent that waits silently or decides for the operator both lose the operator's trust.
+
+  + THEN:
+    Name the waiting points; when work reaches one, park on it with what is awaited and a deadline, show it where the operator looks, and carry on with whatever does not depend on the answer.
+
+  + BECAUSE:
+    The operator can leave the machine running only if the places it will stop are known in advance and the places it stopped are visible afterwards.
+
+  + evidence: parks with job ids and deadlines; admission to the code home by request and sign-off; the standing hold on War Machine clicks; the room "For the people who run it".
+
+  + counts-against: unattended runs that end at a point nobody named (an unhandled failure), or operator decisions found made by an agent.

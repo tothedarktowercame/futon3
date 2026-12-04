@@ -1,0 +1,28 @@
+@flexiarg cascade-live/derive-priorities-from-the-record
+@title Derive Priorities From The Record Continuously
+@keywords priorities, weigh, choose, review, staleness, derivation
+@audience agents and operators working in FUTON; readers of Cascade Live
+@tone technical
+@style pattern
+@status draft 2026-12-04 (claude-27; seed of the cascade-live language, read off the page's fourth statement; not yet recruited or tested)
+@references [cascade-live/record-at-the-act cascades/select-tasks-from-cascade-live]
+@violation-signature a priority list with a date on it; work chosen from a list nobody has regenerated since the records it was built from changed.
+! conclusion: Compute what to work on from the current records each time it is asked for, and treat a hand-kept list as an input to that computation.
+
+  + context: Many missions and rows are open and several parties choose work from them.
+
+  + IF:
+    What is chosen should reflect what is known now.
+
+  + HOWEVER:
+    What matters changes faster than anyone reviews it, and the operator's attention is the scarcest thing on the campus.
+
+  + THEN:
+    Derive the ordering from the records (open rows, what was recently done, what the operator has said) whenever it is read; keep the operator's stated preferences as a recorded input with its date, not as the list itself.
+
+  + BECAUSE:
+    A derived ordering cannot go stale without its inputs going stale, and those are recorded at the act.
+
+  + evidence: Cascade Live states "Priorities are always and continuously up to date."; the rooms Weigh and Choose; in the War Machine: "What is preferred" and "The expected cost of each option".
+
+  + counts-against: a derived ordering that separates candidates by something other than what they are for (the want-cascade score over 171 missions took one value per cascade size, E-interpret-at-the-click D1).

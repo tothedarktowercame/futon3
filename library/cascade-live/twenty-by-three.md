@@ -15,8 +15,9 @@ This file is one draft to be corrected in one pass. It is not yet twenty library
   that there are causal trends in the way the system itself develops").
 - **The three layers** are the three regions of the Cascade Live page: the War Machine,
   FUTON, and the organisation layer (Triangle Cubed).
-- **Instances.** Under each pattern, what stands for it in each layer. "Candidate" means I
-  am guessing where it would live; "none written" means I know of nothing. I have checked
+- **Instances.** Under each pattern, what stands for it in each layer. For the organisation
+  layer the instance is Triangle Cubed's own published wording where there is some, and a
+  numbered question where there is not. I have checked
   the state of the War Machine instance only for B1. The others cite the contract
   (`futon2/docs/futon-aif-completeness.md`) and are not claims about what runs.
 - **Sources.** Long forms in `futon3/library/aif/`. R18 and R19 have none. The library
@@ -32,9 +33,7 @@ This file is one draft to be corrected in one pass. It is not yet twenty library
 - BECAUSE only like can be compared with like from one tick to the next.
 
 War Machine: the observation vector of a tick. FUTON: entries in the evidence store, typed
-by kind (a turn, a commit, a test warrant). Organisation: candidate, outside work taken in
-under a stated form and consent (gap G1).
-
+by kind (a turn, a commit, a test warrant). Organisation (their words, in part): their loop starts at "Notice": "Start with real friction in our own work as builders on the frontier". The page does not say what form a noticed friction is written in. Question Q-P1.
 ### P2. Weigh the channel (R7, `evidence-precision-registry`)
 - IF some sources are more reliable than others,
 - HOWEVER treating them alike lets a claim outweigh a test,
@@ -42,9 +41,7 @@ under a stated form and consent (gap G1).
 - BECAUSE how far to move depends on who is speaking.
 
 War Machine: the per-channel precision. FUTON: a test warrant counts for more than an
-agent's summary of its own work. Organisation: candidate, which records an outside party
-accepts (gap G3).
-
+agent's summary of its own work. Organisation (their words, in part): they separate two channels: "let evidence, not enthusiasm, show that a real business exists"; "Verifiable evidence of impact decides what moves forward". The page does not say what makes evidence verifiable. Question Q-P2.
 ### P3. Looking happens without being asked (R10, `scheduled-observer-entrypoint`)
 - IF the machine is to run unattended,
 - HOWEVER a scheduled tick that changes nothing still looks alive,
@@ -52,9 +49,7 @@ accepts (gap G3).
 - BECAUSE a green light on a stopped loop is worse than no light.
 
 War Machine: a click that must leave a record. FUTON: Giraffe re-reads when a mission file
-changes or an operator turn settles (checked 2026-12-04). Organisation: candidate, the
-room "Notice".
-
+changes or an operator turn settles (checked 2026-12-04). Organisation (question): not addressed on their pages (no cadence is given). Question Q-P3.
 ### P4. Tripwires at the boundaries (R20 as filed, `interoceptive-tripwires`)
 - IF a run passes from one phase to the next,
 - HOWEVER an impossible state can be explained away by updating a belief,
@@ -62,9 +57,7 @@ room "Notice".
 - BECAUSE a violation is best examined while the state is still there.
 
 War Machine: breakpoints at phase boundaries. FUTON: parks on dispatch, the injury ledger,
-stop-the-line. Organisation: candidate, the room "What stays private" as a line that stops
-work.
-
+stop-the-line. Organisation (their words, in part): "A 'cube' is an experiment with a way out"; and "stop what hasn't". The page gives the stop at the end of the loop, not a condition that halts a cube at once. Question Q-P4.
 ## Believe (room: Keep an account)
 
 ### B1. Which trends apply (R1, `belief-state-operational-hypotheses`)
@@ -77,9 +70,7 @@ work.
 
 War Machine: the status belief over items of work runs at every click; the count per
 pattern is staged, designed to be read from the shared hypergraph (R1 role draft, futon2).
-FUTON: the room "What we believe about FUTON, and the evidence". Organisation: candidate,
-"What the work is for": which benefits have been gained.
-
+FUTON: the room "What we believe about FUTON, and the evidence". Organisation (their words): "we trace valuable outcomes back to people who helped produce them"; "decisions about credit and shared economics start from a record rather than from memory". Their account is of who and what produced an outcome.
 ### B2. Move by the size of the surprise (R3, `predictive-coding-belief-update`)
 - IF an observation arrives,
 - HOWEVER taking it whole and ignoring it both lose something,
@@ -87,8 +78,7 @@ FUTON: the room "What we believe about FUTON, and the evidence". Organisation: c
 - BECAUSE a belief that cannot be surprised cannot learn.
 
 War Machine: the filter step on each recorded event. FUTON: a mission's status changes
-when a commit ticks a row. Organisation: none written.
-
+when a commit ticks a row. Organisation (question): not addressed on their pages. Question Q-B2.
 ### B3. One number for surprise (R8, `free-energy-as-tick-scalar`)
 - IF a tick produces many errors,
 - HOWEVER nobody can watch them all,
@@ -96,8 +86,7 @@ when a commit ticks a row. Organisation: none written.
 - BECAUSE a trend in one number is visible to the operator and to the machine.
 
 War Machine: free energy per tick. FUTON: the page's counts of what is still to fill in.
-Organisation: none written.
-
+Organisation (question): "User delight is our floor, but human flourishing, inside and beyond our walls, is our north star"; success is "daily use". No single indicator is named. Question Q-B3.
 ### B4. Prune what the evidence does not support (R17, `structure-learning-by-model-reduction`)
 - IF counts accumulate,
 - HOWEVER more evidence only sharpens the structure already there,
@@ -105,8 +94,7 @@ Organisation: none written.
 - BECAUSE some learning is forgetting.
 
 War Machine: model reduction over learned counts. FUTON: retiring and compacting patterns
-in the library. Organisation: candidate, the room "Allocate and graduate".
-
+in the library. Organisation (their words): at the level of the portfolio: "Spin out what has earned a company of its own as a standalone, fundable business; stop what hasn't."
 ## Evaluate (room: Weigh)
 
 ### E1. One model, two callers (R4, `shared-kernel-predictive-forward-model`)
@@ -116,8 +104,7 @@ in the library. Organisation: candidate, the room "Allocate and graduate".
 - BECAUSE a forecast is worth what its agreement with the running thing is worth.
 
 War Machine: the forward model. FUTON: the Lean model predicts a click before it is run.
-Organisation: none written.
-
+Organisation (question): not addressed on their pages. Question Q-E1.
 ### E2. Score in named terms (R5, `expected-free-energy-scorecard`)
 - IF each option receives one score,
 - HOWEVER a bare number cannot be argued with,
@@ -125,9 +112,7 @@ Organisation: none written.
 - BECAUSE a choice is explained by the term that decided it.
 
 War Machine: the score of a cascade as what is wanted less what would be learned. FUTON:
-Giraffe's order of work, with its stated reasons. Organisation: candidate, "Prove the
-market".
-
+Giraffe's order of work, with its stated reasons. Organisation (their words): their consulting names its terms: "Desirability: who are you serving and what do they actually need?" and "Feasibility: what is or will soon become possible with emerging technologies." Question Q-E2.
 ### E3. Say what is wanted (R19, no long form)
 - IF options are compared,
 - HOWEVER with nothing stated as wanted, anything scores well,
@@ -135,8 +120,7 @@ market".
 - BECAUSE what is wanted is given to the machine, not inferred by it.
 
 War Machine: the class preference, with class read from the operator's focus. FUTON: the
-focus band; the benefit cards. Organisation: "What the work is for".
-
+focus band; the benefit cards. Organisation (their words): "Build only what earns its place in the world we want to live in"; value should return to "the builders, data contributors, and partners who help create it".
 ### E4. Look more than one step ahead (R13, `temporal-depth-beyond-greedy`)
 - IF only the next step is scored,
 - HOWEVER the best first step may be a poor step taken alone,
@@ -144,8 +128,7 @@ focus band; the benefit cards. Organisation: "What the work is for".
 - BECAUSE one step of lookahead is reaction, not planning.
 
 War Machine: the horizon of H tests; policy rollout. FUTON: a mission's lifecycle phases.
-Organisation: none written.
-
+Organisation (their words, in part): four stages (Notice, Build together, Prove the market, Allocate and graduate) and "a path into useful products"; products are labelled "Beta" and "Managed beta". No durations are given. Question Q-E4.
 ### E5. Each level its own quantities (R15, `hierarchical-and-temporal-depth`)
 - IF a fast loop runs inside a slow one,
 - HOWEVER one number serving two levels misleads both,
@@ -153,8 +136,7 @@ Organisation: none written.
 - BECAUSE the slow loop sets the target and the fast loop reports what happened.
 
 War Machine: the outer selection and the inner click. FUTON: mission, task, turn.
-Organisation: candidate, portfolio and project.
-
+Organisation (their words, in part): two levels are visible, the studio and the cube, and "People lead, agents create leverage". The page does not say which decisions belong to which level. Question Q-E5.
 ## Select (room: Choose)
 
 ### S1. Choose among named patterns (R6, `candidate-pattern-action-space`)
@@ -164,8 +146,7 @@ Organisation: candidate, portfolio and project.
 - BECAUSE a named option can be recorded, compared and learned about.
 
 War Machine: the cascades of a click. FUTON: the pattern library and the record of a
-pattern's selection and use. Organisation: none written.
-
+pattern's selection and use. Organisation (their words): the cubes are the named options: "We give our most promising experiments a path into useful products". Question Q-S1.
 ### S2. Stay within what is shared (R11, `hierarchical-budget-aware-action-selection`)
 - IF several agents draw on the same resources,
 - HOWEVER each choosing alone can use up what is shared,
@@ -173,8 +154,7 @@ pattern's selection and use. Organisation: none written.
 - BECAUSE separate choices have to add up.
 
 War Machine: the click budget. FUTON: seats, usage allocations, coordination of heavy
-jobs. Organisation: "Allocate and graduate".
-
+jobs. Organisation (their words, in part): "Lean by necessity. Generous by design."; "What we keep, we reinvest: in new ventures". No budgeting process is described. Question Q-S2.
 ### S3. How firmly to commit (R14, `policy-precision-commitment-temperature`)
 - IF scores are close,
 - HOWEVER always taking the top repeats one path, and never committing finishes nothing,
@@ -182,8 +162,7 @@ jobs. Organisation: "Allocate and graduate".
 - BECAUSE exploring and finishing are traded against each other.
 
 War Machine: policy precision. FUTON: how long to stay on a focus before choosing again.
-Organisation: none written.
-
+Organisation (their words, in part): "an experiment with a way out"; the stop-or-spin-out step. The page does not say how long a cube runs before that step. Question Q-S3.
 ## Act (room: Act)
 
 ### A1. The act leaves a witness outside (R16, `grounded-actuation-not-reobservation`)
@@ -193,9 +172,7 @@ Organisation: none written.
 - BECAUSE only a changed world can correct a belief.
 
 War Machine: the commit that closes a row; the trail of marks in the hypergraph
-(designed). FUTON: signed commits and the evidence store. Organisation: candidate, work an
-outside party can check (gap G3).
-
+(designed). FUTON: signed commits and the evidence store. Organisation (their words): the outside customer is the witness: "Bring in outside customers"; before that, "daily use".
 ### A2. No marking its own work (R9, `no-self-certification`)
 - IF a verdict is to be issued,
 - HOWEVER its maker can produce the evidence that moves it,
@@ -203,8 +180,7 @@ outside party can check (gap G3).
 - BECAUSE independence is arranged, not promised.
 
 War Machine: a different agent reviews. FUTON: the room "No marking its own work".
-Organisation: an outside benchmark (benefit B17).
-
+Organisation (their words): "evidence, not enthusiasm"; "connect software claims to inspectable evidence ... while keeping source code private". Question Q-A2.
 ### A3. Cheap evidence does not stand for dear (R12, `two-layer-calibration`)
 - IF the model's outputs shape the field it is scored against,
 - HOWEVER agreement with itself accrues at every cycle,
@@ -212,8 +188,7 @@ Organisation: an outside benchmark (benefit B17).
 - BECAUSE what is cheap to collect proves less.
 
 War Machine: the two layers of calibration. FUTON: a green test against a mission that
-actually closed. Organisation: candidate, "Prove the market".
-
+actually closed. Organisation (their words): their loop has both layers in order: "Build it for ourselves first ... until the product earns daily use" (cheap, internal), then "Bring in outside customers" (dear, and the only proof of a business).
 ### A4. Quantities mean what their names say (R18, no long form)
 - IF the machine is described in borrowed terms,
 - HOWEVER a name can claim more than the computation delivers,
@@ -221,15 +196,41 @@ actually closed. Organisation: candidate, "Prove the market".
 - BECAUSE a description that cannot fail describes nothing.
 
 War Machine: conformance to the Lean model. FUTON: the checker of the Cascade Live page's
-guarantees. Organisation: none written.
+guarantees. Organisation (question): "We don't claim TriangleCubed is the answer. It is an answer." Nothing says how a word such as "fairly" would be checked. Question Q-A4.
+## Questions for Triangle Cubed
+
+Joe, 2026-12-04: "if there is no direct mapping of the core 20, that's because we don't
+know some things about this domain yet, and we could put those as QUESTIONS ... Both
+answers and questions at this point are just fine!!" Sources for the answers above: the
+organisation layer of the Cascade Live page (their about page as read there) and
+trianglecubed.co, home and about pages, read 2026-12-04. Every answer is their published
+wording placed by claude-27; none has been read with them.
+
+- **Q-P1.** When someone in a cube notices a friction, where is it written down, and in what form? Is it the same form in every cube?
+- **Q-P2.** What makes a piece of evidence "verifiable" for you? Does a paying outside customer count for more than daily use inside the studio?
+- **Q-P3.** How often is a cube looked at, and what prompts a look: a calendar, an event, or someone asking?
+- **Q-P4.** Is there anything that stops a cube at once, whatever its promise (a privacy line crossed, a harm)? Who can call it?
+- **Q-B2.** When a result goes against what you expected of a cube, how much does one result change your view? What would change it completely?
+- **Q-B3.** Is there one indicator per cube that you watch over time? If so, what is it?
+- **Q-E1.** When a cube is proposed, is the forecast for it checked against how earlier cubes actually went?
+- **Q-E2.** Are cubes weighed on the same named terms as your consulting (desirability, feasibility)? Is there a third?
+- **Q-E4.** How far ahead is a cube planned? Is there a set point at which it is reviewed?
+- **Q-E5.** Which decisions does the studio make and which does a cube make for itself?
+- **Q-S1.** How does an idea become a cube, and how many cubes run at once?
+- **Q-S2.** What do cubes share (people's time, money, compute), and who checks it is not over-committed?
+- **Q-S3.** How long is a cube given before the stop-or-spin-out question is asked? Do you keep some cubes going purely to explore?
+- **Q-A2.** Who, other than the builders of a cube, checks its evidence?
+- **Q-A4.** When you say contributors are rewarded "fairly", what would show that they were not?
 
 ## The sixty, counted
 
 | | War Machine | FUTON | organisation |
 |---|---|---|---|
-| an instance named | 20 | 20 | 3 |
-| candidate (a guess at where it would live) | 0 | 0 | 10 |
-| none written | 0 | 0 | 7 |
+| an instance named | 20 | 20 | 8 from their published words |
+| named in part, with a question | 0 | 0 | 7 |
+| a question only | 0 | 0 | 5 |
 
-The War Machine and FUTON columns are full because the contract and the page were written
-against them. The organisation layer is where the sixty are mostly empty. Its three named instances are in E3, S2 and A2; ten are my guesses and seven are blank.
+Fifteen questions in all. The War Machine and FUTON columns are full because the contract
+and the page were written against them. For the organisation layer, their loop answers the
+patterns about acting and about what is wanted most directly (A1, A2, A3, E3), and says
+least about how often they look and how one result changes a view (P3, B2, E1).

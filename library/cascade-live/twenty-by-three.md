@@ -100,8 +100,10 @@ each item of work.
 
 War Machine: three beliefs. Over items of work (where each stands): runs at every click.
 Over patterns (does it hold): built, staged. Over benefits (available, in use, reached
-anyone): stated in the Lean and ported, not read by a click (R1 role draft, futon2). The
-first two are what is doable; only the third is what is worth doing.
+anyone): selection reads whether the benefit an item serves is still below capability,
+and admits only items linked to a named benefit; it does not read whether the benefit has
+reached anyone (R1 role draft, futon2). The first two are what is doable; the third is
+what is worth doing.
 FUTON: the capability cards, each with what is built and what is missing (Joe: "we do
 maintain an awareness of capabilities"); the room "What we believe about FUTON, and the
 evidence". Organisation (their words): "we trace valuable outcomes back to people who helped produce them"; "decisions about credit and shared economics start from a record rather than from memory". Their account is of who and what produced an outcome.

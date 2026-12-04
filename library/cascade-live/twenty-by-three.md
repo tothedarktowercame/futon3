@@ -98,8 +98,10 @@ the prediction errors recorded with a use. The compression that stood here befor
 comparison: read the records as counts of where each pattern held, and as the state of
 each item of work.
 
-War Machine: the status belief over items of work runs at every click; the count per
-pattern is staged, designed to be read from the shared hypergraph (R1 role draft, futon2).
+War Machine: three beliefs. Over items of work (where each stands): runs at every click.
+Over patterns (does it hold): built, staged. Over benefits (available, in use, reached
+anyone): stated in the Lean and ported, not read by a click (R1 role draft, futon2). The
+first two are what is doable; only the third is what is worth doing.
 FUTON: the capability cards, each with what is built and what is missing (Joe: "we do
 maintain an awareness of capabilities"); the room "What we believe about FUTON, and the
 evidence". Organisation (their words): "we trace valuable outcomes back to people who helped produce them"; "decisions about credit and shared economics start from a record rather than from memory". Their account is of who and what produced an outcome.

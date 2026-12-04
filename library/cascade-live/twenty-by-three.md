@@ -104,8 +104,9 @@ anyone): selection reads whether the benefit an item serves is still below capab
 and admits only items linked to a named benefit; it does not read whether the benefit has
 reached anyone (R1 role draft, futon2). The first two are what is doable; the third is
 what is worth doing. Note: the literature's formulations of the planning objective differ
-on where "what the work is for" sits (a prior inside the model in generalised free energy;
-a separate target in the free energy of the expected future); see the footnote in the R1
+on where "what the work is for" sits (a prior inside the model in generalised free energy,
+Parr & Friston 2019; a veridical model compared with a separate biased model of what is
+desired in the free energy of the expected future, Millidge et al. 2021); see the footnote in the R1
 role draft.
 FUTON: the capability cards, each with what is built and what is missing (Joe: "we do
 maintain an awareness of capabilities"); the room "What we believe about FUTON, and the

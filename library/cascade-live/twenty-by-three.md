@@ -14,11 +14,9 @@ him to rework.
 
 This file is one draft to be corrected in one pass. It is not yet twenty library files.
 
-- **Whose words.** P1 is Joe's own pattern for R2, as he wrote it on 2026-11-23. The four
-  lines of each other pattern are claude-27's compression of the long pattern named as its
-  source, except B1, whose THEN and BECAUSE follow Joe's sentence
-  ("we want to understand causal trends, in particular, which ones apply; and to notice
-  that there are causal trends in the way the system itself develops").
+- **Whose words.** P1 (R2, 2026-11-23) and B1 (R1, 2026-12-04) are Joe's own patterns, as
+  he wrote them. The four lines of each other pattern are claude-27's compression of the
+  long pattern named as its source.
 - **The three layers** are the three regions of the Cascade Live page: the War Machine,
   FUTON, and the organisation layer (Triangle Cubed).
 - **Instances.** Under each pattern, what stands for it in each layer. For the organisation
@@ -79,17 +77,32 @@ War Machine: breakpoints at phase boundaries. FUTON: parks on dispatch, the inju
 stop-the-line. Organisation (their words, in part): "A 'cube' is an experiment with a way out"; and "stop what hasn't". The page gives the stop at the end of the loop, not a condition that halts a cube at once. Question Q-P4.
 ## Believe (room: Keep an account)
 
-### B1. Which trends apply (R1, `belief-state-operational-hypotheses`)
-- IF work is recorded where it is done,
-- HOWEVER a record does not say which causal trends applied,
-- THEN read the records as counts of where each pattern held, and as the state of each
-  item of work,
-- BECAUSE what held before is the best guide to what applies now, in the work and in the
-  system's own development.
+### B1. Belief (R1, `belief-state-operational-hypotheses`)
+- IF your system needs to select work based on what is completed and what known policies,
+  ways of working, or solutions might apply to it
+- HOWEVER you can only infer what work is actually relevant since you do not know it
+  directly
+- THEN maintain an awareness of how likely things are to finish, and how likely your ways
+  of working are to work in practice not just in principle: the track record can help
+  understand which pending work to select.
+- BECAUSE learning from concrete successes and failures, and what makes them successes or
+  failures, provides a strong method for learning just about anything.
+
+These four lines are Joe's, 2026-12-04, kept as he wrote them ("Something like that, it is
+subject to correction"). His note on it: "In FUTON terms, we do maintain an awareness of
+capabilities, for example, so it is validated at that level." Notes for his next pass
+(claude-27): "how likely things are to finish" is the spread over an item's states;
+"how likely your ways of working are to work in practice" is the count per pattern; "what
+makes them successes or failures" is the reason a use must give when it is rejected, and
+the prediction errors recorded with a use. The compression that stood here before, for
+comparison: read the records as counts of where each pattern held, and as the state of
+each item of work.
 
 War Machine: the status belief over items of work runs at every click; the count per
 pattern is staged, designed to be read from the shared hypergraph (R1 role draft, futon2).
-FUTON: the room "What we believe about FUTON, and the evidence". Organisation (their words): "we trace valuable outcomes back to people who helped produce them"; "decisions about credit and shared economics start from a record rather than from memory". Their account is of who and what produced an outcome.
+FUTON: the capability cards, each with what is built and what is missing (Joe: "we do
+maintain an awareness of capabilities"); the room "What we believe about FUTON, and the
+evidence". Organisation (their words): "we trace valuable outcomes back to people who helped produce them"; "decisions about credit and shared economics start from a record rather than from memory". Their account is of who and what produced an outcome.
 ### B2. Move by the size of the surprise (R3, `predictive-coding-belief-update`)
 - IF an observation arrives,
 - HOWEVER taking it whole and ignoring it both lose something,

@@ -204,7 +204,8 @@ know some things about this domain yet, and we could put those as QUESTIONS ... 
 answers and questions at this point are just fine!!" Sources for the answers above: the
 organisation layer of the Cascade Live page (their about page as read there) and
 trianglecubed.co, home and about pages, read 2026-12-04. Every answer is their published
-wording placed by claude-27; none has been read with them.
+wording placed by claude-27; none has been read with them. Each quoted phrase was checked
+word for word against the two pages as fetched on 2026-12-04.
 
 - **Q-P1.** When someone in a cube notices a friction, where is it written down, and in what form? Is it the same form in every cube?
 - **Q-P2.** What makes a piece of evidence "verifiable" for you? Does a paying outside customer count for more than daily use inside the studio?

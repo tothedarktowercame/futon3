@@ -1,0 +1,52 @@
+@flexiarg math-informalisation/lean-route-is-the-page-route
+@title Lean's Route Is the Page's Route
+@keywords informalisation, PaperPrinter, harvested proof, divergence, reference, target, evaluation
+@audience agents tuning PaperPrinter, reviewers, authors of aligned pages
+@tone provisional
+@style design-pattern
+@status provisional (claude-12, 2026-12-09; from a careful reading of three aligned pages)
+@provenance the six divergence (amber) and six encoding (violet) notes on wip/paperprinter-aligned/{a94A01,b94J02,t92J02}.html; sibling process/oracle-before-loop
+
+! conclusion:
+  The printed page is judged against an informal proof that follows Lean's route, never against a
+  harvested informal proof that takes another. A different route is information, not a defect;
+  information from outside Lean belongs in the page's frame, not in the printed proof.
+
+  + context: Each problem has a harvested informal solution, written before or beside the Lean
+    proof. It is the obvious thing to compare the printed page with, and agents have done so.
+
+  + IF:
+      A printed page is evaluated, or an agent decides what to fix, by comparison with an informal
+      proof.
+
+  + HOWEVER:
+      Observed: b94J02 takes B = E_ji where the harvested proof takes E_ij and transposes; a94A01
+      takes a measurable hull where the harvested proof takes {f = 1} itself (it is only
+      null-measurable in Lean), and gets a 1/p-th power where the harvested proof computes the
+      p-th power; t92J02's harvested description of its own Lean proof is out of date. Measured
+      against the harvested text, each of these reads as an error, while the real omissions
+      (tr(BC) = C_ij unprinted) can match nothing and slip past.
+      Separately, the violet notes (Borel versus Lebesgue measurable; rank read in K; a compact
+      subset for a compact space; part (b) not joined to part (a)) need the problem statement,
+      which is not in Lean.
+
+  + THEN:
+      - The reference for a printed page is an informal proof that follows the Lean proof step by
+        step, as the aligned pages' informal column does.
+      - Differences from a harvested proof are recorded as divergence notes and never become printer
+        work.
+      - Differences between the problem as posed and the formal statement are recorded as encoding
+        notes in the page's frame (before the statement), produced from the problem text, and are
+        not the printer's job.
+      - Everything the printed proof itself needs comes from Lean: statement, term, types, lemma
+        statements.
+
+  + BECAUSE:
+      PaperPrinter glosses an existing formal proof (E-paperprinter-game, "scope correction"). Its
+      faithfulness can only be judged against that proof. Of the 38 scholia on the three aligned
+      pages, the only ones needing information outside Lean are the violet and amber notes, and none
+      of them is about printing.
+
+  + NEXT-STEPS:
+    next[State in every packet that tunes the printer that the reference is the aligned page's informal column.]
+    next[Decide where the encoding notes are produced (page frame) and by what.]

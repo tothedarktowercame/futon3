@@ -1,0 +1,49 @@
+@flexiarg math-informalisation/a-coercion-that-changes-the-object-is-said
+@title A Coercion That Changes the Object Is Said
+@keywords informalisation, PaperPrinter, coercion, cast, toLin', DFunLike.coe, Nat.cast, characteristic
+@audience PaperPrinter developers, reviewers of printed proofs
+@tone provisional
+@style design-pattern
+@status provisional (claude-12, 2026-12-09; from a careful reading of three aligned pages)
+@provenance red-note-catalogue.md rows 4, 5, 6; b94J02 encoding note on (rank D : K)
+
+! conclusion:
+  Drop a coercion only when the field's notation also drops it. When it moves the reader from one
+  kind of object to another, say so in words or notation.
+
+  + context: Lean inserts coercions and maps: a matrix to its linear map (Matrix.toLin'), a
+    homeomorphism to its function (⇑h), a natural number to a field element ((rank D : K)).
+    Printers commonly erase them, which is right for ℕ → ℝ in an inequality.
+
+  + IF:
+      A printed term contains a coercion or a structure-to-function map.
+
+  + HOWEVER:
+      Observed:
+      - b94J02 "Define f = (D)": Matrix.toLin' printed as bare parentheses, so the later
+        calculation reads (D)·(D) = (D)∘(D) = (D²), which looks like D·D = D∘D;
+      - t92J02 "∃ h : X ≅ Y, h = f": a homeomorphism equated with a function;
+      - b94J02 "tr(D) = rank(D)": the rank is a natural number read in K; in characteristic p the
+        statement holds modulo p, and the page does not say so.
+      Printing every coercion is as bad: "↑(n : ℝ) ≤ ↑(m : ℝ)" helps nobody.
+
+  + THEN:
+      Keep a coercion visible when its source and target are different kinds of mathematical
+      object for the reader:
+      - matrix → linear map: "the linear map x ↦ Dx" at the definition, then the name;
+      - bundled map → function: "h, as a function, is f" or "the underlying map of h is f";
+      - ℕ → a field of unknown characteristic: "rank D · 1_K" or "the rank, read in K", at least
+        in the statement.
+      Drop it when the target contains the source in the reader's usual sense (ℕ ⊆ ℤ ⊆ ℚ ⊆ ℝ ⊆ ℂ,
+      a subtype into its ambient type).
+      Decide from the coercion's head and the two types; keep the list of kept heads short and
+      written down.
+
+  + BECAUSE:
+      A coercion is where Lean says "this object is now being used as another kind of object".
+      When the kinds differ for the reader, that is a step of the argument. The coercion is in the
+      elaborated term with both types, so the decision needs nothing from outside Lean.
+
+  + NEXT-STEPS:
+    next[Generalise B3.4 (value printed where the name stands) to "map head erased" for the kept heads.]
+    next[Write the short kept-heads list and check it against all coercions on the three aligned pages.]

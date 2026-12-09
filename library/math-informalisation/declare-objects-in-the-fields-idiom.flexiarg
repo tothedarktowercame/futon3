@@ -1,0 +1,50 @@
+@flexiarg math-informalisation/declare-objects-in-the-fields-idiom
+@title Declare Objects in the Field's Idiom
+@keywords informalisation, PaperPrinter, statement, binder, sequence, subset, interval, implication chain, currying
+@audience PaperPrinter developers, reviewers of printed statements
+@tone provisional
+@style design-pattern
+@status provisional (claude-12, 2026-12-09; from a careful reading of three aligned pages)
+@provenance wip/paperprinter-aligned/a94A01.html statements at Lean 16-22, 47-56, 78-89; t92J02.html Lean 30-33
+
+! conclusion:
+  Declare objects and hypotheses the way a mathematician in the field would, using the typed
+  binder only to decide which declaration that is.
+
+  + context: The printer renders a statement's binders from their types: E_n : ℕ → Set ℝ,
+    K : Set X, p : ℝ≥0∞ with 1 ≤ p and p ≠ ⊤, and curried hypotheses A → B → ∀ f, C → D.
+
+  + IF:
+      A statement or a "Let … be given" line is printed from a binder's type.
+
+  + HOWEVER:
+      Observed:
+      - "E_n : ℕ → 𝒫(ℝ) such that ∀ n : ℕ, E_n(n) is measurable", with a doubled index, where the
+        informal column says "let E_1, E_2, … be measurable subsets of ℝ";
+      - "K ∈ 𝒫(X)" for K ⊆ X; "p ∈ [0, ∞] such that p ≥ 1 and p ≠ ∞" for 1 ≤ p < ∞;
+      - "X is compact ⟹ Y is Hausdorff ⟹ ∀ f, f is continuous ⟹ f is bijective ⟹ ∃ h : X ≅ Y, h = f"
+        for "if X is compact and Y Hausdorff, every continuous bijection X → Y is a homeomorphism".
+      None of these is wrong; each one is a translation from type theory the reader must undo, and
+      the doubled index E_n(n) is a real misprint. A fixed table of idioms risks the opposite
+      error: rewriting a statement into something Lean did not say.
+
+  + THEN:
+      Map typed declarations to the field's declarations, each map justified by the type alone:
+      - ℕ → T used as a sequence: "T-valued sequence (x_n)"; a name already carrying a subscript is
+        applied as x_n, never x_n(n);
+      - S : Set X: "S ⊆ X";
+      - a variable of an ordered type with two bounds among its hypotheses: one interval
+        (1 ≤ p < ∞);
+      - a chain of hypotheses A → B → ∀ x, C x → D x: "if A and B, then for every x with C x, D x";
+        group the conditions, keep the quantifier where it is.
+      Each map is a reading of the type, not a paraphrase of the statement; if a map would change
+      the meaning (an ℝ≥0∞ variable is not an ℝ variable), print the type's own interval.
+
+  + BECAUSE:
+      The statement is the first thing a reader reads and the thing they check the proof against.
+      Type-theoretic declarations are faithful and hard to read; the field's idioms are the same
+      information in the form the reader already knows. Everything needed is in the binder's type.
+
+  + NEXT-STEPS:
+    next[Collect every statement on the three aligned pages with its informal declaration and write the map used.]
+    next[Fix the E_n(n) doubled index (a subscripted sequence name applied to its own index).]

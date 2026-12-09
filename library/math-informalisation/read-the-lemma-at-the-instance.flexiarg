@@ -1,0 +1,54 @@
+@flexiarg math-informalisation/read-the-lemma-at-the-instance
+@title Read the Lemma at the Instance
+@keywords informalisation, PaperPrinter, lemma reading, generality, filters, instantiation, citation
+@audience PaperPrinter developers, authors of lemma readings, reviewers of printed proofs
+@tone provisional
+@style design-pattern
+@status provisional (claude-12, 2026-12-09; from a careful reading of three aligned pages)
+@provenance wip/paperprinter-aligned/a94A01.html Lean lines 26-27, 33-36, 57-63, 65-73; ~/storage/paperprinter-aligned/red-note-catalogue.md
+
+! conclusion:
+  When a step cites a library lemma, state what the lemma says about the objects on the page, not
+  what it says in the generality Mathlib proved it in.
+
+  + context: A printed step cites a lemma by a reading: a sentence that glosses its statement. The
+    reading is written once per lemma, so it is written at the lemma's own generality.
+
+  + IF:
+      A lemma's reading mentions structure the page never introduced: filters, pseudo-metrizable
+      Borel spaces, "an eventual implication", "a set containing every element belongs to any
+      filter", arbitrary measures μ.
+
+  + HOWEVER:
+      Observed on a94A01, a short undergraduate measure-theory proof:
+      - "an almost-everywhere limit of a sequence of almost-everywhere measurable functions into a
+        pseudo-metrizable Borel space is almost-everywhere measurable" where the informal column
+        says "f, an almost-everywhere limit of measurable functions, is almost-everywhere measurable";
+      - "a closed set contains the limit of any function that eventually takes values in it (along
+        a non-trivial filter)" where it says "each χ_{E_n}(x) lies in {0,1}, which is closed, so the
+        limit f(x) lies there too";
+      - "a measurable hull is measurable (∀μ, ∀s, …)", which also rebinds the page's s.
+      Each is true, and each makes the reader translate the generality back down to the case at
+      hand, which is the work the page was supposed to do for them. Dropping the reading entirely
+      is no better: the citation is how the reader knows the step is not a gap.
+
+  + THEN:
+      Print the lemma's conclusion as instantiated at the application site, with the page's own
+      names, and keep the general reading for a hover or footnote link to the library.
+      - The instance is in the elaborated term: the application's type, with its arguments
+        substituted. No outside information is needed.
+      - Name the kind of fact in a few words when that helps ("by dominated convergence", "the
+        limit of values in a closed set stays in it"), not its full general statement.
+      - Never print a binder of the lemma's own statement (∀μ, ∀s) on the page.
+      - When the instance is a filter statement, read it in the page's idiom: "for almost every x",
+        "for all large n", "as n → ∞".
+
+  + BECAUSE:
+      A reader follows a proof about these sets and this function. The generality is the library's
+      business; at the application site it is noise and a source of name collisions. Lean has
+      already done the instantiation, so the printer only has to show the result.
+
+  + NEXT-STEPS:
+    next[List the lemma readings used on the three aligned pages that mention a structure the page does not introduce.]
+    next[Prototype instance-reading for one lemma (mem_of_tendsto on a94A01) from the application's elaborated type.]
+    next[Detector: a reading's free structure words (filter, pseudo-metrizable, ∀μ) with no counterpart on the page.]

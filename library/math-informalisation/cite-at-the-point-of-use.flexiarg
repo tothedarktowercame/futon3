@@ -1,0 +1,45 @@
+@flexiarg math-informalisation/cite-at-the-point-of-use
+@title Cite at the Point of Use
+@keywords informalisation, PaperPrinter, citation, hypothesis tag, using, R1, R2
+@audience PaperPrinter developers, rule-check authors (R1, R2), reviewers of printed proofs
+@tone provisional
+@style design-pattern
+@status provisional (claude-12, 2026-12-09; from a careful reading of three aligned pages)
+@provenance red-note-catalogue.md rows 7, 8, 9
+
+! conclusion:
+  A citation goes on the sentence whose step consumes the cited fact, and it names the facts the
+  step actually uses.
+
+  + context: The printer tags hypotheses ⟦k⟧ and attaches "using (k)" and "by <lemma>" to
+    sentences. Where a tactic does work for several later steps (ext, filter_upwards, refine), the
+    attachment point is a choice.
+
+  + IF:
+      A sentence carries "using (k)" or "by the fact that …".
+
+  + HOWEVER:
+      Observed:
+      - b94J02: "it suffices to show C(i, j) = 0 for every i and j, using (2)": the reduction to
+        entries uses no hypothesis; (2) is used three lines later, once B is chosen;
+      - b94J02: "Hence tr(A) = 0 — using (1)": names neither fact used (the trace of a nilpotent
+        matrix is nilpotent; a nilpotent element of a field is zero);
+      - a94A01: filter_upwards's justification ("a measurable hull agrees with the set a.e.") is
+        attached to the claim, not to the hypothesis (7) it supplies.
+      A misplaced citation is worse than a missing one: the reader checks the step against the
+      cited fact, fails, and doubts the step.
+
+  + THEN:
+      - Attach "using (k)" to the sentence whose proof term mentions hypothesis k, and only there.
+      - For a closer that applies lemmas, name each lemma whose application is a node of the
+        closing term (read at the instance), not only the hypotheses fed to it.
+      - For a tactic that assembles several facts (filter_upwards [h₁, h₂]), attach each fact to the
+        line that introduces what it supplies.
+
+  + BECAUSE:
+      The citation tells the reader what to check the step against. Which hypotheses and lemmas a
+      step uses is exactly what its proof term records, so the correct attachment is computable.
+
+  + NEXT-STEPS:
+    next[Detector (catalogue C3): for each "using (k)", hypothesis k occurs in that sentence's proof term.]
+    next[Check R1/R2's existing measurements against the three rows above and record why they did not fire.]

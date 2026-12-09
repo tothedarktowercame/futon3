@@ -1,0 +1,52 @@
+@flexiarg math-informalisation/the-page-owns-its-names
+@title The Page Owns Its Names
+@keywords informalisation, PaperPrinter, binder, shadowing, witness, name collision, B3
+@audience PaperPrinter developers, rule-check authors (B3), reviewers of printed proofs
+@tone provisional
+@style design-pattern
+@status provisional (claude-12, 2026-12-09; from a careful reading of three aligned pages)
+@provenance red-note-catalogue.md rows 1, 2, 3, 16 (b94J02 Lean 27; a94A01 Lean 31, 37-44, 57-63); futon4 endgame rules/check_B3.py (its Misses section)
+
+! conclusion:
+  Every name on the page is chosen by the page: introduced once, used for one object, and used
+  after it is introduced. Names that come from inside a library statement or a tactic do not
+  reach the page.
+
+  + context: Lean terms carry names from three sources: the author's proof, Mathlib's statements
+    (bound variables of definitions and lemmas), and tactics (hygienic names, convert's dummies).
+    Lean also has objects with no short name at all (toMeasurable volume s).
+
+  + IF:
+      The printer is about to print a binder, a witness, or an object built by a library function.
+
+  + HOWEVER:
+      Observed:
+      - b94J02: "Take n = m": the witness for IsNilpotent A is Mathlib's ∃ n, A^n = 0; its n
+        collides with the size of the matrices, and the sentence reads as setting the size to m.
+      - a94A01: "(∀μ, ∀s, …)" brings a lemma's binders onto a page that already has its own s.
+      - a94A01: the limit's dummy is n in one line and x′ in the next.
+      - a94A01: after "Take E = a measurable hull of s", the page keeps writing
+        χ_{a measurable hull of s}(x) and never uses E.
+      check_B3 already states "one name names one object", and its own Misses list contains the
+      first two cases; it also declares the x′/n rename "correct and clean". A rule that checks
+      only names the page introduces with an anchor misses the names that arrive without one.
+
+  + THEN:
+      - A witness is announced as the property it satisfies, with the page's names: "A is nilpotent
+        (A^m = 0)", never "Take n = m" with a library's bound name.
+      - An object built by a library function gets a page name at its introduction ("let E be a
+        measurable hull of s") and the name is used from then on.
+      - A library statement's binders are instantiated (see read-the-lemma-at-the-instance) and
+        never printed.
+      - A dummy variable keeps one letter across the lines that share it; a fresh letter is chosen
+        only when the old one is taken, and then it is chosen once.
+      - The check: every binder printed, anchored or not, is compared against the names in scope.
+
+  + BECAUSE:
+      A reader resolves every letter against what is in scope; a reused letter is read as the same
+      object. Lean resolves names by position and does not care. All the information is in the
+      elaborated term: which binder each occurrence refers to, and which names are in scope.
+
+  + NEXT-STEPS:
+    next[Review kimi-2's B3 extension (2026-12-09) against these four cases.]
+    next[Decide whether x′/n is a defect (the red note) or clean (check_B3's docstring) and record why.]

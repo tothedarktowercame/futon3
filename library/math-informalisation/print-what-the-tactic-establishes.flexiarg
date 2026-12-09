@@ -1,0 +1,51 @@
+@flexiarg math-informalisation/print-what-the-tactic-establishes
+@title Print What the Tactic Establishes, Not How
+@keywords informalisation, PaperPrinter, convert, filter_upwards, funext, congruence, side goal, mechanism
+@audience PaperPrinter developers, reviewers of printed proofs
+@tone provisional
+@style design-pattern
+@status provisional (claude-12, 2026-12-09; from a careful reading of three aligned pages)
+@provenance wip/paperprinter-aligned/a94A01.html Lean lines 32, 57-64, 95-105; sibling math-informalisation/print-the-idea-collapse-the-trace
+
+! conclusion:
+  A tactic's mechanism (congruence side goals, function extensionality, filter membership) is
+  not mathematics. Print the mathematical fact it establishes.
+
+  + context: Tactics such as convert, filter_upwards, funext and congrArg leave proof-term
+    structure that a walk reads faithfully: equalities of functions, of neighbourhood filters, of
+    sets of points where an implication holds.
+
+  + IF:
+      A printed line states an equality or membership between objects the reader never asked
+      about: two λ-terms, two neighbourhood filters, a set-builder of implications belonging to
+      a.e.(λ).
+
+  + HOWEVER:
+      Observed on a94A01:
+      - convert prints "Here 𝒩(0) = 𝒩(0^p)" and "Here ((n:ℕ) ↦ λ(E_n(n) △ E)) = ((x:ℕ) ↦
+        ((λ(E_n(x) △ E))^{1/p})^p)"; the informal column says "raise to the power p:
+        λ(E_n △ E) → 0^p = 0";
+      - filter_upwards prints "{x : ℝ | x ∈ {x | lim … } ⟹ x ∈ {x | lim … }} ∈ a.e.(λ) by the fact that
+        a set containing every element belongs to any filter";
+      - the same convert renames the limit's dummy from n to x′ between two lines.
+      The step is right, and printing it this way makes the reader reverse-engineer the tactic.
+      Hiding it completely loses a real fact (0^p = 0 for p > 0 is used).
+
+  + THEN:
+      For each mechanism, print the fact underneath:
+      - convert … using k: "it suffices that the two sides agree", then the pointwise identity that
+        makes them agree ((a^{1/p})^p = a; 0^p = 0), not the equality of functions or filters;
+      - funext: drop it; print the pointwise statement for a general argument;
+      - congrArg nhds / 𝒩(a) = 𝒩(b): print a = b;
+      - filter_upwards [h₁, h₂]: "for almost every x, h₁ and h₂ hold; fix such an x", with each
+        cited fact attached to the hypothesis it supplies.
+      Keep one name for a dummy variable across the lines that share it.
+
+  + BECAUSE:
+      The proof term records how Lean checked the step; the reader needs what was checked. The
+      underlying fact is always in the term (it is the side goal's content after unfolding the
+      mechanism), so this is a reading rule, not missing information.
+
+  + NEXT-STEPS:
+    next[Inventory convert_side_goal and filter_upwards outputs on the three aligned pages and write the target sentence for each.]
+    next[Detector: printed equality whose sides are λ-terms or 𝒩(·), or membership in a filter.]

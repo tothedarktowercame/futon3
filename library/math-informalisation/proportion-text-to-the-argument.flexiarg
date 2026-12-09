@@ -1,0 +1,50 @@
+@flexiarg math-informalisation/proportion-text-to-the-argument
+@title Proportion Text to the Argument
+@keywords informalisation, PaperPrinter, side condition, one-line proof, restatement, verbosity, intro
+@audience PaperPrinter developers, reviewers of printed proofs
+@tone provisional
+@style design-pattern
+@status provisional (claude-12, 2026-12-09; from a careful reading of three aligned pages)
+@provenance t92J02.html Lean 34-35; a94A01.html Lean 23-25, 90-92; sibling math-informalisation/print-the-idea-collapse-the-trace
+
+! conclusion:
+  The length of the text for a step follows its weight in the argument, not the number of binders
+  and tactic calls Lean needed for it.
+
+  + context: The walk emits a sentence per intro, per assumption, per have and per closer. Lean
+    needs every one of them; a reader does not.
+
+  + IF:
+      A step that is routine for the reader (a side condition, a direct application of a lemma with
+      the same statement, a restatement of what was just proved) takes more than one sentence.
+
+  + HOWEVER:
+      Observed:
+      - t92J02 part (a): six sentences ("Let K be given. Let f be given. Suppose K is compact.
+        Suppose f is continuous. Hence f[K] is compact — by Lemma 1, applied to (1) and (2).")
+        where the informal column says "(a) is Lemma 1";
+      - t92J02 end: "Both parts are shown; hence" followed by both parts in full;
+      - a94A01: three numbered steps for p ≠ 0, p.toReal > 0 and measurability of E_n △ E, where
+        the informal column says "Note p ≠ 0, p is a positive real, and each E_n △ E is measurable".
+      Compressing too far hides what was proved, and long statements are where the reader most
+      needs the claim stated once.
+
+  + THEN:
+      - A part whose proof is the application of a lemma with the same statement, after intros:
+        "This is Lemma 1." (or "by Lemma 1"), no intros printed.
+      - Side conditions of one kind that the main step needs (nonzeroness, positivity,
+        measurability, integrability) are stated together in one sentence before the step, with
+        their reasons only if a reader would ask.
+      - A closing restatement longer than a line becomes a reference ("This proves the theorem.";
+        "This proves both parts.").
+      - Intros print only when the introduced name is used in a later sentence the reader sees.
+
+  + BECAUSE:
+      Readers measure importance by length. A page that spends six sentences on a citation and one
+      on the computation the proof turns on (b94J02 part (b)) tells them the wrong thing. Which
+      step is a direct application, which hypotheses are side conditions, and which names are used
+      later are all in the term.
+
+  + NEXT-STEPS:
+    next[Detector: a part whose closer is a lemma application with the part's own statement, printed in more than two sentences.]
+    next[Detector: closing restatement longer than one line (catalogue C5).]

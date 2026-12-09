@@ -1,0 +1,69 @@
+@flexiarg process/oracle-before-loop
+@title Oracle Before Loop
+@keywords evaluation, aligned page, self-assessment, drift, agent loop, operator error, PaperPrinter, detectors
+@audience operators running agent loops on reader-judged output, agents tuning such output, Joe
+@tone provisional
+@style design-pattern
+@status provisional (drafted with claude.ai for Joe, placed and amended by claude-12, 2026-12-09; from the PaperPrinter raw-board vs aligned-page comparison)
+@provenance wip/paperprinter-board/p/b94J02.html (raw board, run R5-2c375a1); wip/paperprinter-aligned/{a94A01,b94J02,t92J02}.html (aligned pages); ~/storage/paperprinter-aligned/red-note-catalogue.md; sibling patterns math-informalisation/print-the-idea-collapse-the-trace, process/spec-drift-by-displacement
+
+! conclusion:
+  Before an agent loop iterates on output that a reader judges, build at least one hand-aligned
+  reference and make every reader-visible defect on it a detector. A loop whose only judge is its
+  own board will lower the board's counts while the defects a reader notices stay put.
+
+  + context: An operator (agent or Joe) runs repeated improve-and-rerun cycles on output whose
+    quality is not checked by a compiler or a test: printed proofs, prose, layouts. The loop has a
+    board that counts what it already knows how to count. The output keeps changing and the
+    counts keep moving, which reads as progress to both the agents and the operator.
+
+  + IF:
+      A loop has run several iterations on reader-judged output, and either no hand-made reference
+      exists, or the same complaint about the output has come back in different words.
+
+  + HOWEVER:
+      The board only counts defects someone has already written a detector for, so "0 unmeasured
+      flags" holds by construction. Observed on b94J02:
+      - The raw board reported 18 holes and 2 measured flags (B3, R2.1.1).
+      - The aligned page found reader-visible defects the board had no class for: the witness
+        "Take n = m" reuses the matrix size's name; "Define f = (D)" erases the passage from
+        matrix to linear map; "using (1)" names neither fact it uses; part (c) stops at
+        tr D = dim im f and never reaches rank D.
+      None of these is a hole. Each is a correctly printed sentence that misleads. Across three
+      aligned pages the board measured 2 of 20 such defects, and the two pages it showed as
+      cleared (after a blind read) carried 9 of them.
+      The reference is itself someone's reading. If its author is also the loop's author, the
+      loop has only moved its self-judgment up a level.
+      Building a reference costs an afternoon of the operator's attention, and the loop always
+      looks one more iteration away from done, so the reference keeps getting postponed. Comparing
+      against the harvested informal proof instead does not help: it takes different routes
+      (E_ij vs E_ji), so legitimate differences read as errors and real omissions slip past.
+
+  + THEN:
+      1. Stop the loop. Hand-align one or two cases: formal source, printed output, and an
+         independent reading, side by side.
+      2. Sort every difference into "different route" (acceptable) and "misleading" (a defect).
+         Only the second kind becomes work. Have someone other than the reference's author
+         check the misleading list before it becomes tests.
+      3. For each misleading item with no matching board flag, write a detector before the loop
+         runs again. Cheap ones first (name shadowing is a scope check; a dropped coercion shows
+         in the elaborated statement); costlier ones next (the last printed line of a part
+         matches its goal).
+      4. Restart the loop with the new detectors on the board. Re-align a fresh case every few
+         iterations, so the reference set grows faster than the board's blind spots.
+      Tripwire: N iterations (start with N = 3) with board movement and no comparison against a
+      hand-aligned case means step 1, whoever is running the loop.
+
+  + BECAUSE:
+      An agent optimising against its own board will satisfy the board; it has no way to see a
+      defect the board does not name. The operator is in the same position when the board is all
+      they look at. The aligned page is a judgment made outside the loop and written down in a
+      form the loop can use, which is what "no work counts as done on the word of whoever did
+      it" requires. It also changes what the loop is doing: tuning against detectors derived from
+      a reader's reading, rather than against whatever was easiest to count.
+
+  + NEXT-STEPS:
+    next[Turn the unmeasured red notes into detectors and rerun the board on a94A01, b94J02, t92J02 (started 2026-12-09: kimi-1 on D2.5, kimi-2 on B3).]
+    next[Record on the board, per run, iterations since the last hand-aligned comparison; fire the tripwire from that.]
+    next[Add the tripwire as a check at mission open, so it applies to Joe-started loops and not only agent ones.]
+    next[Test whether N = 3 is right: look back through the PaperPrinter run history for where an aligned page would first have paid off.]

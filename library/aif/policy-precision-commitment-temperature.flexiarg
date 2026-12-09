@@ -9,23 +9,29 @@
 @see-also aif/hierarchical-budget-aware-action-selection
 @see-also aif/expected-free-energy-scorecard
 @why [problems/commitment-temperature-is-instrumented-as-gain problems/r14-commitment-temperature]
-! conclusion: Maintain a commitment temperature that modulates how strongly the policy commits to low-G choices.
+! conclusion: Carry a belief about the precision (gamma) of the agent's beliefs about policies, and infer it from outcomes: the free energy F of each policy, given what has been observed, is how outcomes reach it, so F must differ between policies for gamma to learn anything.
 
-  + context: Even with identical scores, the agent sometimes should explore alternatives and other times should commit.
+  + context: In active inference a policy is a hypothesis about what the agent is doing, a course of action over several steps. The agent entertains competing policies over the same outcomes (Friston et al. 2017, section 2.1: "the agent entertains competing hypotheses or models of its behavior in terms of policies"). Its posterior over them is pi = sigma(ln E - F - gamma G) (Friston et al. 2017, eq. 2.7; Parr et al. 2022, eq. B.9 with gamma). G is the expected free energy of each policy, scored on the future. F is the free energy of each policy given the outcomes already observed, scored on the past (Parr et al. 2022, eq. B.4: F_pi = sum over tau of s_pi_tau . (ln s_pi_tau - ln A . o_tau - ln B_pi_tau s_pi_tau-1)). gamma, with gamma = 1/beta, is how much the agent trusts G: how sharply the posterior commits to the policies G prefers.
 
   + IF:
-    You want exploration versus exploitation to depend on operational pressure (deadlines, repeated failures, user impatience, instability), not on randomness alone.
+    You want how firmly the agent commits to its best-scored course of action to depend on how good its scoring has turned out to be (whether outcomes bear G out: recent regressions, repeated failures, instability), not on a fixed setting or on randomness alone.
 
   + HOWEVER:
-    Without an explicit (tau), the agent either thrashes or tunnels with no controllable dial.
+    A fixed commitment either tunnels (keeps committing to G's favourite when outcomes keep contradicting G) or thrashes (keeps the field open when outcomes keep confirming G), and there is nothing in the agent that notices which.
+    It is tempting to read "how firmly to commit" as one setting applied to the scores at a single choice. Under that reading every candidate is scored before anything has been observed, F looks the same for every candidate, and F cancels from pi. That reading is inconsistent with the requirement: with F the same for all policies, the posterior equals the prior pi_0 = sigma(ln E - gamma G) at every gamma, the update term (pi - pi_0) . G is zero, and beta never moves. gamma would then not be inferred from outcomes at all. F is the same for every policy only before any outcome of the policies has been observed (at tau = 1 with a shared initial-state prior D). Policies are sequences over several steps, and each predicts a different trajectory through B_pi; as soon as outcomes arrive, A . o_tau is weighed against each policy's own predicted states and F_pi differs. That difference is the evidence about which course the agent is actually on, and it is the only route by which outcomes reach gamma.
 
   + THEN:
-    Maintain (tau) as a commitment temperature that modulates softmax over (-G/tau), coupled to diagnostic signals (recent regressions, uncertainty in (mu), contradiction rate, time pressure, repeated test failures).
+    Keep beta as a posterior with a prior (gamma ~ Gamma(1, beta)) and update it every step from outcomes: beta = beta_prior + (pi - pi_0) . G, with pi = sigma(ln E - F - gamma G) and pi_0 = sigma(ln E - gamma G) (Friston et al. 2017, eq. 2.7; as a gradient, eq. 2.8: epsilon_gamma = (beta - beta_prior) + (pi - pi_0) . G).
+    Compute F per policy from the outcomes observed under it (Parr et al. 2022, eq. B.4), over rival policies for the same outcomes, at the choice where those rivals are compared.
+    Read it this way: if the observed outcomes (through F) move belief toward policies with lower G than the prior expected, (pi - pi_0) . G < 0, beta falls and gamma rises: G has been borne out, so commit more firmly. If outcomes move belief toward policies G scored worse, gamma falls and the field opens.
+    Record beta_prior, F per policy, pi, pi_0, the update term and the new beta at every choice, so the dial is an inferred, audited quantity rather than a tuned one.
 
   + BECAUSE:
-    A single commitment dial allows systematic control of stochasticity without changing the scoring model.
+    Precision is the agent's estimate of the reliability of its own planning. Inferring it from the gap between what outcomes say (F) and what the scores said (G) lets commitment calibrate itself: firm where planning has been right, open where it has been wrong, without changing the scoring model (Friston et al. 2017, section 2.6: "if posterior beliefs based on current observations reduce the expected free energy, relative to prior beliefs, then precision will increase").
+    The invariant: exploration is a dial set by evidence, not a random number generator buried in the selector, and not a constant.
 
   + NEXT-STEPS:
+    - War Machine status (claude-11, 2026-12-09): the rival policies of a click are at the task choice (outer-select/select), which takes the unique minimum of G and carries no gamma. The want step computes a beta, but its candidates are disjoint pieces of one mission, not rivals, and R8 5b (futon2 fee27e9c0) had removed F from it (reverted 2026-12-09 on Joe's ruling). Owed: gamma with F per policy at the task choice, learned from click outcomes (Joe 2026-12-09: "yes, we need this").
     - Add :aif/tau-adjustment event type to tatami_schema.clj with keys [:prev-tau :next-tau :trigger :diagnostic-signals].
     - Implement tau-coupling rules in aif_bridge.clj: increase tau on :test-failure or :uncertainty > 0.7; decrease on :tests-passing streak.
     - Persist tau history in lab/aif/tau-cache.edn keyed by pattern-id; load on session start.

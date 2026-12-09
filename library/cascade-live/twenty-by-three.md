@@ -196,12 +196,12 @@ pattern's selection and use. Organisation (their words): the cubes are the named
 War Machine: the click budget. FUTON: seats, usage allocations, coordination of heavy
 jobs. Organisation (their words, in part): "Lean by necessity. Generous by design."; "What we keep, we reinvest: in new ventures". No budgeting process is described. Question Q-S2.
 ### S3. How firmly to commit (R14, `policy-precision-commitment-temperature`)
-- IF scores are close,
-- HOWEVER always taking the top repeats one path, and never committing finishes nothing,
-- THEN keep a stated setting for how firmly to commit,
-- BECAUSE exploring and finishing are traded against each other.
+- IF the agent chooses among rival courses of action by scores that can be wrong,
+- HOWEVER a fixed firmness either keeps following scores that outcomes contradict or keeps the field open when outcomes confirm them,
+- THEN infer how far to trust the scores from outcomes: compare which courses the outcomes so far favour (F, the free energy of each course given what was observed) with which the scores favoured (G), and commit more firmly when they agree, less when they disagree,
+- BECAUSE outcomes reach the firmness only through F differing between courses; if F were the same for all, the firmness could never learn.
 
-War Machine: policy precision. FUTON: how long to stay on a focus before choosing again.
+War Machine: policy precision gamma = 1/beta, updated by beta = beta_prior + (pi - pi_0) . G with F in pi (Friston et al. 2017, eq. 2.7), at the task choice where the rival courses are. FUTON: how long to stay on a focus before choosing again, set by whether the focus has been paying off.
 Organisation (their words, in part): "an experiment with a way out"; the stop-or-spin-out step. The page does not say how long a cube runs before that step. Question Q-S3.
 ## Act (room: Act)
 

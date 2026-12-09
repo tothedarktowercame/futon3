@@ -1,0 +1,68 @@
+@flexiarg math-informalisation/print-the-idea-collapse-the-trace
+@title Print the Idea, Collapse the Trace
+@keywords informalisation, PaperPrinter, omission, verbosity, simp, rewrite, granularity, proof rendering
+@audience PaperPrinter developers, agents tuning a Lean-to-prose printer, reviewers of printed proofs
+@tone provisional
+@style design-pattern
+@status provisional (claude-12, 2026-12-09; from the red-note catalogue of three aligned pages)
+@provenance ~/storage/paperprinter-aligned/red-note-catalogue.md, classes C4 (omitted step) and C5 (over-printing); aligned pages wip/paperprinter-aligned/{a94A01,b94J02,t92J02}.html
+
+! conclusion:
+  Every step that carries the argument's idea is printed as a statement, even when Lean does it
+  inside one `simp` or `rw`. Every step that is only normalisation collapses to the one fact a
+  reader needs, with no list of the rewrite lemmas behind it.
+
+  + context: A printer renders Lean proofs as paper proofs. A reader of the page complains in two
+    opposite ways: something is missing (C4), or something is there that should not be (C5). The
+    two complaints come from the same tactics: one `simp` can hide the whole idea of a part, and
+    the next `simp` can fill a paragraph with set-membership facts.
+
+  + IF:
+      The printer, or an agent tuning it, is choosing how much of a tactic step to print, and both
+      an omission check and an over-printing check are in force.
+
+  + HOWEVER:
+      The two checks pull against each other. Printing more of every step fixes omissions and
+      produces over-printing; printing less does the reverse. Observed in the catalogue:
+      - C4, missing: b94J02 part (b) never prints tr(BC) = C_ij, the computation the part turns
+        on (Lean: `simp [B, Matrix.trace, Matrix.mul_apply] at hij`); part (c) stops at
+        tr D = dim im f and never reaches rank D (two unprinted `rw`s); t92J02 never says the
+        witness's function is f by definition (`rfl`).
+      - C5, too much: a94A01 case closers list five simp facts each where "χ_{E_n}(x) is 1 or 0"
+        is enough; a closer restates both sides of a `convert` where "(a^{1/p})^p = a" is enough;
+        t92J02 ends by restating both parts in full.
+      Uniform rules ("print every rewrite", "print no simp detail") satisfy one check by failing the
+      other, and an agent optimising one count will drift that way unnoticed.
+
+  + THEN:
+      Decide per step whether it is an idea step or a normalisation step, and print each kind its
+      own way.
+      1. Idea step: print its effect as one equation or statement, before and after, in the
+         reader's notation ("tr(BC) = Σ_r Σ_s B_rs C_sr = C_ij"; "dim im f = rank D by
+         definition of rank"). Do not print the lemma names unless a reader would cite them.
+      2. Normalisation step: print the single fact the reader needs, or nothing if the step
+         leaves the statement as a reader already sees it. Never print the simp set.
+      3. Every part and every closer ends on its goal as stated. Cutting the last line is never
+         an economy (C4).
+      4. Restate a proved statement only if it is short or has not been seen within the part;
+         otherwise refer to it ("hence the theorem", "both parts are shown") (C5).
+      Provisional test for telling the two kinds apart: a step is an idea step when its output
+      relates concepts its input does not (trace and entries; dimension of the image and rank;
+      a homeomorphism and f), and a normalisation step when input and output speak about the
+      same objects and differ by algebraic identities, case splits on `if`, set membership or
+      unfolding a local `let`.
+      Keep both checks running on every change. A change that lowers one count and raises the
+      other is not progress.
+
+  + BECAUSE:
+      A reader follows a proof by its ideas and trusts the arithmetic between them. Lean's tactic
+      boundaries do not mark where the ideas are: one `simp` can be the whole argument or pure
+      bookkeeping. So the printer's granularity has to come from what the step does to the
+      statement, not from the tactic that did it. Running the two checks together is what stops
+      the drift: each is the other's falsifier.
+
+  + NEXT-STEPS:
+    next[Write the C4(a) detector: the last printed proposition of each part and closer matches its goal_tex.]
+    next[Write the C5 detectors: simp-set facts cited per closer above a threshold; a formula repeated within one part.]
+    next[Implement the idea/normalisation test on the five fixtures above (b94J02 notes 10, 11; a94A01 13, 14; t92J02 15) and record where it misclassifies.]
+    next[Revise this pattern from those misclassifications; the head-relating test is a first guess.]

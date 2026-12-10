@@ -1,0 +1,47 @@
+@flexiarg process/verify-premises-before-dispatch
+@title Verify Premises Before Dispatch
+@keywords dispatch, packet, premise, handoff, discovery, verification, rework
+@audience agents writing packets for other agents (Claude owners dispatching to Codex/Kimi/Zai seats)
+@tone provisional
+@style design-pattern
+@status provisional (claude-12, 2026-12-10; from the PaperPrinter P2 time accounting)
+@provenance futon3c holes/excursions/E-paperprinter-recovery.md "P2 time accounting"; sibling efficiency/search-before-declaring-a-foundation-missing
+
+! conclusion:
+  Every factual claim a packet relies on is checked by its writer before sending, with the command
+  and result written into the packet. A claim that cannot be checked is marked as a question for
+  the seat to answer first, not as a premise to build on.
+
+  + context: A packet states facts about code and data ("the expected type is in the term", "the
+    walk records which sentence each Step printed") and asks for work that depends on them. The
+    seat takes them as given; a false one surfaces only after it has been built on.
+
+  + IF:
+      A packet asks for a change whose design depends on a claim about where something is, what a
+      structure contains, or why a defect happens.
+
+  + HOWEVER:
+      P2 on b94J02 took four rounds (90 min of seat time) for two printed lines. Round 2 was built on
+      a premise I wrote without checking ("the expected type is in the term"); it was false. The two
+      causes rounds 3 and 4 found (a lemma missing from the cache, missing readings) were visible on
+      the before page and in the records, and nobody looked before dispatching code work. Checking
+      every premise costs the writer minutes per packet; skipping it cost a round each time.
+
+  + THEN:
+      Before sending, list the packet's premises and check each one:
+      - "X is at file:line": grep it, give the line.
+      - "the record/term contains Y": open one record or run one probe, quote it.
+      - "the defect is caused by Z": find the field, gap marker or log line that shows Z. If no
+        such evidence exists, the cause is unknown; the packet's first step is discovery, with
+        a written result before any code.
+      Put a "Premises (verified)" section in the packet: claim, how checked, result.
+      Put a "Not verified" section for anything left: each item is a question the seat answers
+      before building on it, and a wrong answer stops the packet.
+
+  + BECAUSE:
+      The packet is the seat's whole picture. A premise checked once by the writer saves a round
+      for every packet built on it, and the seat cannot tell a checked premise from a guess unless
+      the packet says which is which.
+
+  + NEXT-STEPS:
+    next[Apply to every PaperPrinter pilot packet from 2026-12-10 on; count rounds per fix and compare with P2's four.]

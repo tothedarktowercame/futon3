@@ -1,0 +1,39 @@
+@flexiarg aif/counts-that-only-grow-stop-learning
+@title Counts That Only Grow Stop Learning
+@keywords forgetting, learning rate, Dirichlet counts, model reduction, novelty, volatility
+@audience whoever fits the active inference model to the War Machine's data
+@tone design
+@style pattern
+@status draft 2026-12-13 (claude-15, for Joe to correct)
+@references [aif/what-a-finished-run-sends-back aif/how-much-several-kinds-of-outcome-weigh aif/posterior-variance-as-epistemic-value]
+! conclusion: Learning by adding counts makes each new observation matter less than the one before. Give every learned table a forgetting rate, so that the weight of the past stays bounded and one observation always moves the model by a known least amount; and compare the learned table against a simpler one between runs, so that what was learned is kept only where the evidence supports it.
+
+  + context: The specification learns the likelihood, the transitions, the preference, the first-state belief and the habit by adding counts at the end of a trial (Lean `TrialLearning.learnSoft`). The War Machine's code already multiplies some of its counts by a rate below one before adding, and leaves others alone.
+
+  + IF:
+    A table of counts is updated after every run by adding what was observed. In the machine's settings the habit and the likelihood counts are multiplied by 9/10 before each addition and the preference counts by 1.
+
+  + HOWEVER:
+    With no forgetting the total count grows by the same amount every run, so the share of one new observation falls as one over the number of runs, and so does the novelty that makes the machine try what it has not tried. After enough runs nothing the machine sees changes what it expects. With forgetting the old counts shrink every run whether or not anything new was seen about them, so what was learned well and not revisited fades too. Neither rule asks whether the table has more structure than the observations support.
+
+  + THEN:
+    1. State forgetting as part of learning: new counts are the old counts times a rate between zero and one, plus the learning rate times what was observed. Rate one is no forgetting.
+    2. Give each table its own rate, as a named setting with its source, and say what belief about the world it encodes: a rate below one says the contingencies change.
+    3. State what the rate buys: forgetting does not change the model read from the counts, only how firmly it is held; the total count tends to a ceiling set by the two rates; and at the ceiling one observation still moves the model by a fixed share.
+    4. Between runs, compare the learned counts with a simpler prior (fewer distinctions) and keep the simpler one where the evidence for it is at least as good. This is Bayesian model reduction; it needs only the counts before, the counts after and the proposed simpler prior.
+    5. Record, for each table, which of the two the machine does, so that a table with neither is visible as one that will stop learning.
+
+  + BECAUSE:
+    A Dirichlet count is a belief about a probability together with how much evidence stands behind it. Adding counts without limit says the world never changes. Forgetting bounds the evidence the past can claim; model reduction removes distinctions the evidence does not support. The literature gives both: a forgetting rate on the count update, and a comparison of full and reduced priors from the counts alone.
+
+  + evidence:
+    - Smith, Friston and Whyte 2022, eq. 34 (futon2 `holes/labs/wm-contract/refs/smith2022.txt:622-626`): `d_{trial+1} = ω × d_trial + η × s`; "as counts increase during learning, an agent's beliefs can become rigid and resistant to change"; "a low value for ω can be understood as encoding an agent's prior belief that the contingencies in the world are unstable".
+    - Friston, Parr and Zeidman 2018, Bayesian model reduction, eq. 12 (`refs/friston2018bmr.txt:355-371`): the change in free energy from the posterior counts, the prior counts and the reduced prior counts.
+    - SPM `spm_MDP_log_evidence.m`: the reduced posterior is posterior plus reduced prior minus prior, and the evidence is four log beta functions; `spm_MDP_VB_sleep.m` applies it to the likelihood counts between trials. `spm_MDP_VB_X.m:1112-1175` has no forgetting term.
+    - futon2 `data/wm-learning/outer-makeup.edn` (read 2026-12-13): `:omega-e 9/10` ("our starter choice, not from a paper"), `:omega-a 9/10`, `:omega-c 1` (decided 2026-12-10 to follow SPM), `:eta-e 1`, `:eta-a 1`, `:eta-c 1`.
+    - futon2 `src/futon2/aif/task_learning.clj`: `c' = ω•c + η•…`, `a' = ω_a•a + η_a•…`, `e' = ω_e•e + η_e•π`, the rate applied once per trial.
+
+  + not-checked:
+    - No run record was read for the effect of the rates; the settings file and the code were.
+    - Whether the machine performs any model reduction on these tables at present was not traced; an older Lean module (`ModelReductionRelations`) covers a prototype over scans.
+    - Not yet stated in the Lean specification (`TrialLearning` header: "Forgetting or decay of counts, and Bayesian model reduction between trials, are not stated").

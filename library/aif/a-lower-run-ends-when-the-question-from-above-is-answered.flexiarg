@@ -1,0 +1,37 @@
+@flexiarg aif/a-lower-run-ends-when-the-question-from-above-is-answered
+@title A Lower Run Ends When The Question From Above Is Answered
+@keywords stopping, trial length, hierarchy, uncertainty, horizon
+@audience whoever fits the active inference model to the War Machine's data
+@tone design
+@style pattern
+@status draft 2026-12-13 (claude-15, for Joe to correct)
+@references [aif/each-level-is-a-run-to-the-level-above aif/what-a-finished-run-sends-back aif/hierarchical-and-temporal-depth]
+! conclusion: Carrying out a task has a planned length, which is an upper bound, and a stopping test, which is read on the same estimate that is passed up. The run ends at the first step where the level above would learn nothing more from continuing.
+
+  + context: The specification states a lower trial of fixed length T. The 2018 deep temporal models paper ends a lower sequence when uncertainty about the states the upper level prescribes falls to a threshold. In the machine, carrying out a task does not take a set number of steps.
+
+  + IF:
+    A choice hands a task down and waits for an observation back. In the record the policy choice planned over a horizon of 10 steps with a preference for each step; the run finished at a reviewer's verdict and one commit.
+
+  + HOWEVER:
+    A fixed length is wrong in both directions: the run goes on after the question is settled, or is cut off before it is. But a run that decides for itself when it is done has no account to give the level above of why it stopped, and its learning (which steps, which habit) has no defined extent.
+
+  + THEN:
+    1. Give each lower run a planned length T and a stopping test. The test is a yes/no reading of the estimate the run would pass up at this step.
+    2. The run's length is the first step at or before T where the test holds, else T. No action is taken at that step.
+    3. Learning in the lower run covers the steps actually run, and the habit is credited to the policy as followed up to there.
+    4. The paper's test is that the uncertainty of that estimate is at or below a threshold. Make the threshold a named setting of the level, not a constant in code.
+    5. A preference that depends on the step must say whether it counts from the start or from the end, since the end is no longer known in advance.
+
+  + BECAUSE:
+    The level above asked one question by setting the lower run's starting state, and it reads one answer. Once that answer is certain enough, further steps cannot change what is passed up. Stopping and passing up read the same quantity, so "it stopped" implies "the answer was this certain", and that can be checked.
+
+  + evidence:
+    - Friston et al. 2018 (Neurosci. Biobehav. Rev. 90), on the simulations: a sequence "terminates when the uncertainty about states prescribed by higher levels is 1/64 nats or less".
+    - SPM spm_MDP_VB_X.m:1005-1018 (the test, on the first-state belief of the linked factors), :229 (the threshold), :1098-1109 (the loop ends).
+    - futon2 data/wm-runs/tick-run-record-2026-11-07-ebafc353-4705-4166-bc0a-df99c6f5910d.edn `:pattern-prediction-input :horizon`: 10; `:g-term-decomposition ... :C :schedule`: steps 1 to 10; `:terminal-receipt`: ended at a reviewer verdict.
+    - claude-11, whistle r11 2026-12-13 (`~/storage/c15/whistle-2026-12-13/r11.md`).
+
+  + not-checked:
+    - Not stated in Lean; the specification is on hold with a fixed T.
+    - What plays the part of "the estimate passed up" in the machine's policy choice was not identified in the record.

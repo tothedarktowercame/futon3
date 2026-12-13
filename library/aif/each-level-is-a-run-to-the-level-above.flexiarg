@@ -1,0 +1,36 @@
+@flexiarg aif/each-level-is-a-run-to-the-level-above
+@title Each Level Is A Run To The Level Above
+@keywords hierarchy, levels, click, task choice, policy choice, interface
+@audience whoever fits the active inference model to the War Machine's data
+@tone design
+@style pattern
+@status draft 2026-12-13 (claude-15, for Joe to correct)
+@references [aif/a-lower-run-ends-when-the-question-from-above-is-answered aif/what-a-finished-run-sends-back aif/hierarchical-and-temporal-depth]
+! conclusion: Give every level the same three-part interface to the level above: it is handed a starting belief (and what is preferred), it runs, and it hands back one estimate and what it learned. A level does not see past its neighbours. Then any number of levels is the same statement repeated.
+
+  + context: The working model has three choices: select a task, build a cascade for it, select actions. The specification states the paper's join for two levels only. The record shows the first two choices as two differently shaped parts, :outer/selection and :decision, written by separate code.
+
+  + IF:
+    One choice sits inside another, and the inner one takes several steps for one step of the outer.
+
+  + HOWEVER:
+    Written level by level, each join is its own design: the record's task choice ranks by least G with a priced stopping option and no posterior, while the policy choice has a posterior, a habit and a temperature. A third level would be a third design, and whether the levels are one machine cannot be asked.
+
+  + THEN:
+    1. Define "a run" by what crosses its boundary: in, a belief about its first state and its preferences; out, its estimate of that first state after running, and its updated counts.
+    2. A single choice with its trial is a run. A choice whose steps are themselves runs is also a run. So three levels need no new statement.
+    3. Only neighbours meet. The task choice never reads inside the actions; it reads what the cascade level hands up.
+    4. In the data, give each level's record the same named parts (belief, candidates, G, F, habit, temperature, choice, observation back), so that a missing part shows as missing.
+
+  + BECAUSE:
+    The paper's equations are written for a generic level and couple it only to the one above and the one below; the reference code does it by calling itself. With one interface, a property proved or checked for one level holds for every level, and a difference between levels in the data is a finding, not a design.
+
+  + evidence:
+    - Friston et al. 2018, Fig. 1 and eqs. A.2-A.4: each level i is coupled to i+1 through D and to i-1 through the lower level's expected first state. Da Costa et al. 2020, appendix A.4: "no limit to the number of layers".
+    - SPM spm_MDP_VB_X.m:647: the routine calls itself on the lower model.
+    - futon2 data/wm-runs/tick-run-record-2026-11-07-ebafc353-4705-4166-bc0a-df99c6f5910d.edn `:outer/selection :why :decision`: rule `:strict-G-minimum-over-prediction-classes`; `:decision :selection-law :posterior`, `:beta`, `:candidates 0 :habit`: the policy choice has a posterior, a temperature and a habit.
+    - mathlib4 c15/aif-turn, DarkTower/AIF/DeepTrial.lean (two levels), SelectThenAct.lean (the simple join, any depth).
+
+  + not-checked:
+    - The interface is not stated in Lean; the specification is on hold.
+    - The action level was not found as a separate part of the record.

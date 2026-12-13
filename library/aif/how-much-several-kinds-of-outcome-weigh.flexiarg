@@ -1,0 +1,35 @@
+@flexiarg aif/how-much-several-kinds-of-outcome-weigh
+@title How Much Several Kinds Of Outcome Weigh
+@keywords outcome kinds, modalities, expected free energy, policy temperature, data flow
+@audience whoever fits the active inference model to the War Machine's data
+@tone design
+@style pattern
+@status draft 2026-12-13 (claude-15, for Joe to correct)
+! conclusion: Compute G for the whole observation. Whether to divide by the number of kinds is not a question about G: it is the question of how decisive the machine should be at the start when it watches more kinds, and it is answered by setting the prior policy temperature.
+
+  + context: The question "which G for several kinds of outcome, the paper's printed form divided by the number of kinds M, or the undivided form" could not be answered in the abstract (Joe, 2026-12-13). This restates it against what a run records.
+
+  + IF:
+    A choice in the machine reads an observation that has several kinds, and scores each option by expected free energy. In the 2026-11-07 record the task choice predicts over two kinds at once, how the result relates to the operator's focus (five values) and how many things it unblocks (three values), recorded as one distribution over fifteen pairs. The policy choice predicts over one 'pattern done' token per slot of the target, plus the class of the result.
+
+  + HOWEVER:
+    Three things pull apart. (1) G is weighed against F and habit in the same posterior, so its scale matters: summed over kinds it grows with their number, and a choice that watches many tokens would be decided by G alone. (2) Dividing by M makes an informative kind count for less whenever a kind that says nothing is added. (3) Kinds are not independent: when a task is blocked the result is both 'stop the line' and 'unblocks none', so scoring the kinds separately leaves out what they say together.
+
+  + THEN:
+    1. Score the whole observation as one outcome (the paper's derivation, eq. A.10; Lean `Modal.wholeG`). This is what the machine's records already hold: one distribution over pairs.
+    2. Treat the division by M as a setting of the prior policy temperature. Within one choice every option is scored over the same kinds, so M is one number for all of them, and dividing every G by M gives exactly the choice that the undivided G gives with the prior temperature multiplied by M. So ask the question in the machine's terms: should a choice that watches more kinds start out less decisive? Put the answer in the prior temperature of that choice (1.25 in the record), where it can be seen and learned from.
+    3. Where two kinds are scored separately and added, as the record's `:add-class-risk-and-ambiguity-once` does for class and tokens, record that the sum leaves out what the kinds say together, and by how much when it can be computed.
+
+  + BECAUSE:
+    The posterior is sigma(ln E - F - G/beta) and the temperature settles at beta = beta0 + (pi - pi0).G. Replace G by G/M and write beta' = M.beta: the equations become those of the undivided G with beta0 replaced by M.beta0. So the two forms of the paper differ, for a fixed set of kinds, only in the prior temperature, which is already a parameter of each choice. The difference that is not a matter of temperature is (3): the sum of per-kind risks is the risk of the whole observation less a term that is zero only when the kinds are independent under the predicted state (Lean `Modal.risk_split`, `totalCorrelation_nonneg`).
+
+  + evidence:
+    - futon2 data/wm-runs/tick-run-record-2026-11-07-ebafc353-...edn `:outer/selection :prediction :outcomes`: fifteen pairs; `[:unrelated :none]` 0.743, `[:stop-the-line :none]` 0.257.
+    - same record, `:decision :selection-certificate :precision-row`: beta prior 1.25, posterior 1.25.
+    - same record, `:candidates 0 :class-emission :composition`: `:add-class-risk-and-ambiguity-once`.
+    - Friston et al. 2018 (Neurosci. Biobehav. Rev. 90), eq. A.3 (divided by M) and eq. A.10 (one undivided outcome), pp. 498-499.
+    - mathlib4 c15/aif-turn a786b90863, DarkTower/AIF/Modalities.lean.
+
+  + not-checked:
+    - That every option in one choice is scored over the same kinds is read from the task choice in one record. At the policy choice that record has one candidate, so it shows nothing either way.
+    - The temperature argument is worked on paper here, not proved in Lean.

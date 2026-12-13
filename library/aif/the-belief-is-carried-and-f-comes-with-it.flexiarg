@@ -1,0 +1,35 @@
+@flexiarg aif/the-belief-is-carried-and-f-comes-with-it
+@title The Belief Is Carried, And F Comes With It
+@keywords belief update, free energy, evidence, carried state, data flow
+@audience whoever fits the active inference model to the War Machine's data
+@tone design
+@style pattern
+@status draft 2026-12-13 (claude-15, for Joe to correct)
+@references [aif/what-a-finished-run-sends-back aif/predictive-coding-belief-update aif/free-energy-as-tick-scalar]
+! conclusion: Each choice carries one belief over its states from step to step, and updates it by each observation. F for an option is then not a separate computation: it is how surprising the observations so far are under that option, which the update already produces. Where no belief is carried, there is no F, and the record should say that and not hold a number marked not applicable.
+
+  + context: The Lean had two definitions of F with nothing joining them, and stated the belief update only for a code path that was later removed. This week's Lean gives one F for a whole trial and proves it equals the surprise of the observations. The record shows what the running code did in November.
+
+  + IF:
+    A choice is made more than once over the life of a task, with observations arriving in between.
+
+  + HOWEVER:
+    In the record a belief exists at the task choice (doable 0.99, blocked 0.01) but no step that updates it by an observation was found; at the policy choice the starting belief puts all its mass on "nothing done yet", and the belief over tokens is marked retired. F was computed from a reading's fit (0.135) and then set aside as not applicable, so the posterior over policies was formed without it. A second, different F (a half mean of weighted squared error) exists elsewhere under the same name.
+
+  + THEN:
+    1. For each choice, name the belief it carries, where it is stored between steps, and the observation that updates it.
+    2. Compute F for an option as the running surprise of the observations under that option, from the same update. Use that one F in the posterior.
+    3. Where a choice has had no observation yet, F is the same for every option and drops out; record that reason, not a number.
+    4. Call the weighted squared error by another name. It is a different quantity.
+
+  + BECAUSE:
+    With exact updating, the free energy of an option after t observations is minus the log of the probability of those observations under it. So the update and F are one computation read two ways. An F computed from something else is not comparable with G in the posterior, and a belief that is never updated makes every later prediction a prediction from the start.
+
+  + evidence:
+    - futon2 data/wm-runs/tick-run-record-2026-11-07-ebafc353-4705-4166-bc0a-df99c6f5910d.edn `:outer/selection :prediction :q`; `:pattern-prediction-input :q0` = `{#{} 1}`; `:retired-diagnostics :token-belief-input`; `:candidates 0 :computed-f` 0.135 with `:f nil`, `:f-status :not-applicable`, `:certified-zero-history`.
+    - mathlib4 c15/aif-turn, DarkTower/AIF/Smoothing.lean: `Trial.freeEnergy_eq_neg_log_evidence`.
+    - The two older definitions: AIF/Terms `variationalFreeEnergy` and Holes `variationalFreeEnergy` (recorded 2026-12-12 from claude-11).
+
+  + not-checked:
+    - "No update step was found" is from one record's keys, not from the code.
+    - The code has changed since November; the token belief's removal is recorded as futon2 acb73f61b.

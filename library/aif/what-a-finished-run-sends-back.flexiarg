@@ -1,0 +1,37 @@
+@flexiarg aif/what-a-finished-run-sends-back
+@title What A Finished Run Sends Back
+@keywords learning, outcome, observation, habit, precision, wants, data flow
+@audience whoever fits the active inference model to the War Machine's data
+@tone design
+@style pattern
+@status draft 2026-12-13 (claude-15, for Joe to correct)
+@references [aif/how-much-several-kinds-of-outcome-weigh aif/each-level-is-a-run-to-the-level-above aif/policy-precision-commitment-temperature]
+! conclusion: A finished run sends back one thing to the choice that started it: an observation in that choice's own outcome kinds. Everything the choice learns (its belief, its counts, its habit, its temperature) is computed from that one observation by the choice itself, and a run that cannot name its observation says so as an observation.
+
+  + context: The data flow of one finished click was read from a run record on 2026-12-13 and set against the model's squares. The squares on the way into a choice held values. The squares on the way back did not.
+
+  + IF:
+    A run was chosen by scoring a prediction over stated outcome kinds, and it has finished. In the record the task choice predicted over (relation to the operator's focus) x (how many things are unblocked), and the run ended in grounded progress with one commit and want coverage "1/5".
+
+  + HOWEVER:
+    The run reported back through four separate channels, each with its own rule for when it may update, and each declined: wants were refused on a census mismatch, the patterns used were empty, valence and temperature did not move (charge 0.0, 1.25 before and after), and habit was not reinforced because "selection is not outcome". Real progress was made and the next choice starts from the same numbers. The channels are also not in the choice's own terms: none of them says which of the fifteen predicted pairs happened.
+
+  + THEN:
+    1. At the end of a run, record the observation in the kinds the choice predicted over: here, one relation and one count. This is the only thing that crosses back.
+    2. Let the choice do its own learning from it, in the model's order: update the belief over states, add to the counts for the likelihood and the preference, add to the habit of the policy that was followed, and settle the temperature.
+    3. If the run cannot say which outcome occurred, that is itself recorded as an outcome value (the record's kinds already have "not yet evaluated"), so the choice still receives an observation and can learn that this option tends not to report.
+    4. Keep the four existing channels as detail about the run. They are not inputs to learning unless they are first read as an observation.
+
+  + BECAUSE:
+    In the model every quantity that changes after acting is a function of the observation and the policy followed: the belief update, the counts a, c and e, and the temperature through G and the posterior. Nothing else flows back. A channel that updates on its own rule, outside the observation, is a second learning mechanism with no place in the model, and when its rule declines, nothing is learned and nothing says so.
+
+  + evidence:
+    - futon2 data/wm-runs/tick-run-record-2026-11-07-ebafc353-4705-4166-bc0a-df99c6f5910d.edn `:cascade-feedback :mission-state`: five wants selected; reached, progressed, blocked all empty; `:refused`, `:selected-want-census-mismatch`.
+    - same record `:cascade-feedback :patterns`: all empty. `:valence-carry`: q before and after `{:pos 0.5 :neg 0.5}`, charge 0.0. `:selection-event`: reinforcement `:none`, reason `:selection-is-not-outcome`.
+    - same record `:terminal-receipt`: `:grounded-progress`, a commit; `:run-output :summary`: want coverage "1/5".
+    - same record `:outer/selection :outer/learning`: `:deferred`, `:run-in-flight`. The next record's `:previous` carries `:outcome :changed` for the run before, so something is read at the next click; what is done with it was not traced.
+    - mathlib4 c15/aif-turn, DarkTower/AIF/TrialLearning.lean: a, b, c, d, e are each updated from the run's observations and the policy followed, and from nothing else.
+
+  + not-checked:
+    - One record. Whether later code learns at the start of the next click from `:previous` was not read.
+    - Which of the fifteen pairs this run's result was is not recorded in the record as such; "1/5" and `:grounded-progress` are the nearest things.

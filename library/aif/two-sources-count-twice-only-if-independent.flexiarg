@@ -20,8 +20,8 @@
     1. Name the relation between the two feeders: in sequence (one is upstream of the other), parallel (neither is upstream and nothing is supplied by both), or a choice (something is supplied by both). The three cover every pair; a pair can be both in sequence and a choice.
     2. For a choice, ask whether the two sources are independent given the state they report on. Being in sequence, or sharing an upstream square, is a reason to doubt it.
     3. If independent: keep the corner as a multiset, so the datum is there once per source. In the belief update the likelihood of the report is multiplied in once per source. In learning each source adds a count to its own table.
-    4. If not independent: keep the set. The second supply adds nothing, and the joining can be removed without leaving any corner element unsupplied.
-    5. Do not replace two independent sources by one source at likelihood precision 2 unless the normaliser of the squared likelihood is the same in every state; otherwise the two give different beliefs.
+    4. If not independent: keep the set. The second supply adds nothing. The joining can be removed if everything it supplies is supplied by the other; one shared element is not enough.
+    5. Do not replace two independent sources by one source at likelihood precision 2 unless the normaliser of the squared likelihood is the same in every state; otherwise the two can give different beliefs.
     6. Record the decision with the joining, since nothing in the data of the cascade determines it.
 
   + BECAUSE:

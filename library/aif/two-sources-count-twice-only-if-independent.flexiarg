@@ -1,0 +1,38 @@
+@flexiarg aif/two-sources-count-twice-only-if-independent
+@title Two Sources Count Twice Only If They Are Independent
+@keywords evidence, joining, corner, multiset, likelihood precision, double counting, independence
+@audience whoever fits the active inference model to the War Machine's data
+@tone design
+@style pattern
+@status draft 2026-12-13 (claude-15, for Joe to correct; our pattern, no literature source claimed)
+@references [aif/how-much-several-kinds-of-outcome-weigh aif/counts-that-only-grow-stop-learning aif/no-self-certification]
+! conclusion: When two feeders supply the same datum to one corner of a square, decide whether it counts once or twice by asking whether the two feeders are independent given what they report on. If they are, keep both (a multiset) and the evidence is multiplied in twice. If one copies the other, or both copy one upstream source, keep one (a set).
+
+  + context: In a cascade of squares several joinings can land on one corner of a square (Lean `CascadeOfSquares`). The corner's contents are kept as a set, so two feeders fitted to the same particular count once. Two reviews that agree, or two runs that end the same way, are the cases where that may be wrong.
+
+  + IF:
+    Two joinings into one corner overlap: some element of the corner is supplied by both. The cascade is then a choice at that element (either feeder suffices), and the builder has to say what the second supply adds.
+
+  + HOWEVER:
+    Counting once throws away a second independent witness, which is real evidence. Counting twice treats a copy as a second witness, which is not. The overlap alone does not say which case holds: that depends on where the two feeders got what they supply. Two feeders with a common upstream square may both be repeating it.
+
+  + THEN:
+    1. Name the relation between the two feeders: in sequence (one is upstream of the other), parallel (neither is upstream and nothing is supplied by both), or a choice (something is supplied by both). The three cover every pair; a pair can be both in sequence and a choice.
+    2. For a choice, ask whether the two sources are independent given the state they report on. Being in sequence, or sharing an upstream square, is a reason to doubt it.
+    3. If independent: keep the corner as a multiset, so the datum is there once per source. In the belief update the likelihood of the report is multiplied in once per source. In learning each source adds a count to its own table.
+    4. If not independent: keep the set. The second supply adds nothing, and the joining can be removed without leaving any corner element unsupplied.
+    5. Do not replace two independent sources by one source at likelihood precision 2 unless the normaliser of the squared likelihood is the same in every state; otherwise the two give different beliefs.
+    6. Record the decision with the joining, since nothing in the data of the cascade determines it.
+
+  + BECAUSE:
+    A product of likelihoods is the probability of two reports only when the reports are independent given the state. That is the assumption under every model with several kinds of outcome. Where it fails, the product claims more evidence than there is, and the belief becomes more certain than the sources warrant.
+
+  + evidence:
+    - Stated in Lean 2026-12-13 (mathlib4 branch c15/aif-turn, `DarkTower/AIF/CascadeOfSquaresFeeders.lean`; design by whistle with claude-11, r31). Proved there: the three relations cover every pair and parallel excludes the other two; a joining whose supply another covers can be removed with every corner element still supplied and no cycle introduced; the multiset of what two joinings supply has the size of the two together and counts an element twice exactly on the overlap; two agreeing reports through the same likelihood give the squared likelihood; that is proportional to the likelihood at precision 2, by one constant for all states, exactly when the sum of squared likelihoods is the same in every state.
+    - Joe, 2026-12-13: "in some cases the joining is just a parallel data transfer, not a blend ... a 'degenerate' blend is one that strictly juxtaposes the inputs, whereas another degenerate one is one that simply identifies them".
+    - Parr, Pezzulo and Friston 2022, appendix B (B.13 to B.18): likelihood precision is an exponent on A with renormalisation. It is not given there as a number of observations; that reading is ours and holds only under the condition in step 5.
+
+  + not-checked:
+    - No run record was read for a corner fed twice.
+    - Whether the Lean should carry the multiset as the corner's container is not decided; today it has the set, with the multiset beside it.
+    - Whether removing a covered joining leaves the cascade in one piece: it can fail, and no condition for it is stated.

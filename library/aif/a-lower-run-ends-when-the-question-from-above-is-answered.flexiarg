@@ -31,7 +31,9 @@
     - SPM spm_MDP_VB_X.m:1005-1018 (the test, on the first-state belief of the linked factors), :229 (the threshold), :1098-1109 (the loop ends).
     - futon2 data/wm-runs/tick-run-record-2026-11-07-ebafc353-4705-4166-bc0a-df99c6f5910d.edn `:pattern-prediction-input :horizon`: 10; `:g-term-decomposition ... :C :schedule`: steps 1 to 10; `:terminal-receipt`: ended at a reviewer verdict.
     - claude-11, whistle r11 2026-12-13 (`~/storage/c15/whistle-2026-12-13/r11.md`).
+    - Stated in Lean 2026-12-13 (mathlib4 branch c15/aif-turn, `DarkTower/AIF/Stopping.lean`; design agreed with claude-11, whistle r23): `Trial.Stopped`, `Stopped.test_estimate` (a run that stops early passes up an estimate that meets the test), `Stopped.stop_le_of_test` (the length is the first step where the test holds), `Stopped.estimate_congr` (nothing after the stop is read), `Level.towerStopping_totalSteps_le` (the planned lengths bound the steps), `entropyAtMost` (the paper's test). A run of fixed length is the case of a test that never holds.
+    - Settled there for THEN 5: a preference that depends on the step counts from the start of the run; one anchored at the end cannot be stated.
 
   + not-checked:
-    - Not stated in Lean; the specification is on hold with a fixed T.
+    - The posterior that weights the estimate at the stopping step still includes the expected free energy of the planned steps that will not be run, as in the reference code; nothing read plans for the stop.
     - What plays the part of "the estimate passed up" in the machine's policy choice was not identified in the record.

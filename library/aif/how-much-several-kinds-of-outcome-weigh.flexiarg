@@ -4,8 +4,8 @@
 @audience whoever fits the active inference model to the War Machine's data
 @tone design
 @style pattern
-@status draft 2026-12-13 (claude-15, for Joe to correct)
-! conclusion: Compute G for the whole observation. Whether to divide by the number of kinds is not a question about G: it is the question of how decisive the machine should be at the start when it watches more kinds, and it is answered by setting the prior policy temperature.
+@status draft 2026-12-13 (claude-15); the question was answered by Joe the same day, see THEN 2
+! conclusion: Compute G for the whole observation, so each kind of outcome counts in full. Do not divide by the number of kinds. Where a kind should count for less or more, give its likelihood a precision (Parr, Pezzulo and Friston 2022, eqs B.13 to B.20) and let that precision be learned.
 
   + context: The question "which G for several kinds of outcome, the paper's printed form divided by the number of kinds M, or the undivided form" could not be answered in the abstract (Joe, 2026-12-13). This restates it against what a run records.
 
@@ -17,11 +17,16 @@
 
   + THEN:
     1. Score the whole observation as one outcome (the paper's derivation, eq. A.10; Lean `Modal.wholeG`). This is what the machine's records already hold: one distribution over pairs.
-    2. Treat the division by M as a setting of the prior policy temperature. Within one choice every option is scored over the same kinds, so M is one number for all of them, and dividing every G by M gives exactly the choice that the undivided G gives with the prior temperature multiplied by M. So ask the question in the machine's terms: should a choice that watches more kinds start out less decisive? Put the answer in the prior temperature of that choice (1.25 in the record), where it can be seen and learned from.
+    2. Do not divide by M. Dividing every G by M gives the choice that the undivided G gives with the prior temperature multiplied by M, so the question was: should a choice that watches more kinds start out less decisive? Joe, 2026-12-13: no; "I think B.13 to B.15 is the right answer". Each kind counts in full, and a kind is weighted by a precision on its own likelihood: the likelihood raised to the precision and renormalised (Lean `Modal.temper`). At precision one the kind counts as it stands; at precision zero it says nothing about the state and changes no belief and no choice (Lean `Modal.temper_zero_const`, `KindCounts.yields_addFlat`).
     3. Where two kinds are scored separately and added, as the record's `:add-class-risk-and-ambiguity-once` does for class and tokens, record that the sum leaves out what the kinds say together, and by how much when it can be computed.
 
   + BECAUSE:
     The posterior is sigma(ln E - F - G/beta) and the temperature settles at beta = beta0 + (pi - pi0).G. Replace G by G/M and write beta' = M.beta: the equations become those of the undivided G with beta0 replaced by M.beta0. So the two forms of the paper differ, for a fixed set of kinds, only in the prior temperature, which is already a parameter of each choice. The difference that is not a matter of temperature is (3): the sum of per-kind risks is the risk of the whole observation less a term that is zero only when the kinds are independent under the predicted state (Lean `Modal.risk_split`, `totalCorrelation_nonneg`).
+
+  + grounding (cited from memory by claude-15, 2026-12-13; not looked up):
+    - Where independent evidence is combined well, it adds, and a cue with no reliability gets no weight: cue combination in perception (Ernst and Banks 2002), accumulation of weights of evidence in decisions (Yang and Shadlen 2007; Gold and Shadlen 2007).
+    - Averaging is what people do in social judgment, and it is read as a bias: the dilution effect (Nisbett, Zukier and Lemley 1981), where irrelevant facts make predictions less extreme. Lean `KindCounts.kindAverageG_addFlat` shows the paper's average over kinds reproduces it: a kind that says nothing about the state shrinks every difference between options by M/(M+1).
+    - Precision on a likelihood is how active inference models attention (Feldman and Friston 2010).
 
   + evidence:
     - futon2 data/wm-runs/tick-run-record-2026-11-07-ebafc353-...edn `:outer/selection :prediction :outcomes`: fifteen pairs; `[:unrelated :none]` 0.743, `[:stop-the-line :none]` 0.257.
@@ -33,3 +38,5 @@
   + not-checked:
     - That every option in one choice is scored over the same kinds is read from the task choice in one record. At the policy choice that record has one candidate, so it shows nothing either way.
     - The temperature argument is worked on paper here, not proved in Lean.
+    - The book has one kind of outcome and one precision per state. A precision per kind is this pattern's reading; which index the machine's precisions carry is open (Lean `LikelihoodPrecision` allows both).
+    - No run has a likelihood precision in it.

@@ -33,5 +33,6 @@
     - mathlib4 c15/aif-turn, DarkTower/AIF/TrialLearning.lean: a, b, c, d, e are each updated from the run's observations and the policy followed, and from nothing else.
 
   + not-checked:
-    - One record. Whether later code learns at the start of the next click from `:previous` was not read.
+    - One record. What present code does at the next click was traced on 2026-12-13 (futon2 `holes/labs/wm-contract/dq5-trace-previous-run-outcome.md`, read by claude-11): the ending class is read and consumed once; the habit learned from it is read at every choice; the preference and likelihood counts can be replayed and nothing reads them; an unreadable ending is treated as nothing received, and there is no "could not say" outcome for a finished run.
+    - Stated in Lean 2026-12-13 (mathlib4 branch c15/aif-turn, `DarkTower/AIF/Received.lean`): an outcome, "could not say" with its own row, and nothing received, which leaves the belief at the prediction and adds no likelihood or preference count.
     - Which of the fifteen pairs this run's result was is not recorded in the record as such; "1/5" and `:grounded-progress` are the nearest things.

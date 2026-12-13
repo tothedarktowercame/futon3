@@ -33,7 +33,9 @@
     - futon2 `data/wm-learning/outer-makeup.edn` (read 2026-12-13): `:omega-e 9/10` ("our starter choice, not from a paper"), `:omega-a 9/10`, `:omega-c 1` (decided 2026-12-10 to follow SPM), `:eta-e 1`, `:eta-a 1`, `:eta-c 1`.
     - futon2 `src/futon2/aif/task_learning.clj`: `c' = ω•c + η•…`, `a' = ω_a•a + η_a•…`, `e' = ω_e•e + η_e•π`, the rate applied once per trial.
 
+    - Stated in Lean 2026-12-13 (mathlib4 branch c15/aif-turn, `DarkTower/AIF/Forgetting.lean`; design and reading by claude-11, whistles r28 to r30). Proved there: forgetting leaves the model and the preference as they were, scales the habit without changing any choice, and divides the novelty weight by the rate; with no forgetting the share of one trial falls as 1/(n+1); with a rate below one the total stays under a ceiling and one trial keeps a share of at least one minus the rate; for one observation the model-reduction score is the log ratio of what the two priors predicted for it.
+    - Found while stating it: model reduction is exact only for counts that are the prior plus data, so it applies to tables whose rate is one; with the present settings that is the preference table only. And the code updates and forgets the habit inside an open trial (claude-11's reading), where the literature keeps it fixed within a trial.
+
   + not-checked:
     - No run record was read for the effect of the rates; the settings file and the code were.
     - Whether the machine performs any model reduction on these tables at present was not traced; an older Lean module (`ModelReductionRelations`) covers a prototype over scans.
-    - Not yet stated in the Lean specification (`TrialLearning` header: "Forgetting or decay of counts, and Bayesian model reduction between trials, are not stated").

@@ -1,0 +1,56 @@
+@flexiarg cascade-live/declare-the-causal-reading-separately
+@title Declare The Causal Reading Separately From The Generative Cascade
+@keywords Alexander, DiagramProver, causal model, interpretation, mechanism, evidence, counterfactual
+@audience designers and reviewers of Cascade Live causal claims
+@tone formal-analytic
+@style pattern
+@status draft 2026-12-17 (Joe and codex-17; reconstructed from codex-repl:codex-25 lines 4358-4427; executable precedents exist, this Cascade Live interpretation has not yet been reviewed)
+@references [cascade-live/generate-the-campus-with-a-small-cascade cascade-live/every-claim-points-at-a-source]
+@violation-signature a support, precedence, overlap or proximity edge displayed as causal merely because it appears in the design; a causal arrow without a mechanism, owner, standing or evidence source.
+! conclusion: Keep the Alexander cascade authoritative for construction, and attach causal meaning only through separate, typed interpretation records that DiagramProver can check or refuse.
+
+  + context: The Cascade Live pattern language says which patterns and places compose, support, precede or overlap; the benefit model asks what changes if one mechanism is applied or withheld.
+
+  + IF:
+    The design is to support interventions, counterfactuals and benefit reasoning without confusing a coherent arrangement with evidence of an effect.
+
+  + HOWEVER:
+    A generative relation is not automatically causal: overlap may mean shared participation, support may be institutional rather than mechanistic, and precedence may express an order of construction rather than a cause.
+
+  + THEN:
+    Preserve each Alexander relation as stated. Where a meaning owner asserts a causal reading, add a separate interpretation record with:
+
+    interpretation[source-relation mechanism inputs outputs owner standing evidence checker]
+
+    Translate a pattern only as far as its declared semantics warrant:
+
+    - context and guards may become inputs;
+    - a transformation may become a structural mechanism;
+    - its contribution may become an output;
+    - overlap normally becomes a shared interface, not an arrow;
+    - precedence or support becomes a causal arrow only when the mechanism explains why;
+    - proximity and thematic similarity remain non-causal unless independently modelled.
+
+    Let DiagramProver glue the resulting open causal theories along declared interfaces. Retain refusals caused by cycles, conflicting ownership, mechanism mismatch or undeclared sharing.
+
+  + BECAUSE:
+    The same generative cascade may admit several rival causal interpretations. Keeping the interpretation partial and explicit allows those models to be compared without rewriting the design or promoting a recommendation into an observed effect.
+
+  + FORMAL-SHAPE:
+    Alexander-cascade[A] --declared-partial-interpretation[I]--> open-causal-theories --DiagramProver-glue--> causal-model[C]
+
+  + STANDING-CONTRACT:
+    standing[design-relation[generative-or-structural]]
+    standing[causal-relation[theorised identified estimated observed-or-refused]]
+    invariant[design-relation-does-not-promote-itself-to-causal]
+    invariant[causal-success-does-not-certify-realised-benefit]
+
+  + evidence: codex-repl:codex-25 lines 4358-4427 records the distinction and the executable `cascade_glue_probe.clj`: precedence and support give different valid models; naively combining them creates a refused cycle; an unwarranted arrow destroys conditional-independence claims. The implementation boundary is `futon3c.diagramprover.causal.open-theory`.
+
+  + counts-against: an Alexander relation for which every reviewed interpretation agrees on the same causal mechanism and no separate record adds information; an interpretation checker that accepts an undeclared shared interface or silently repairs a cycle.
+
+  + NEXT-STEPS:
+    next[Review the eight-step generative cascade first; it is the domain of the interpretation, not its output.]
+    next[Choose one current room-to-benefit path and write two rival causal interpretations with explicit evidence standings.]
+    next[Run DiagramProver and retain both the accepted consequences and any typed refusal.]
+    next[Present the Alexander and causal views as linked but switchable projections, never as one undifferentiated graph.]

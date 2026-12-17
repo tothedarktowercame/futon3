@@ -21,6 +21,11 @@ one pattern supplies, constrains or establishes another in this design. They are
 causal arrows. The file is deliberately marked `draft-for-meaning-review`; correcting an
 edge changes the diagram rather than leaving a hand-drawn relation behind.
 
+Each node also has a typed `ui_fit`: the element of the Cascade Live interface it
+describes, the relation, its standing, and why. A `null` target with standing `unmapped`
+is an interface gap, not permission for the renderer to choose a nearby element. These
+fits drive the pattern overview's clickthrough highlighting.
+
 `cascades/` covers deriving a slice of the library at query time; `cascade-construction/`
 covers building a cascade for a problem. This directory describes what Cascade Live
 itself is for: the tensions FUTON holds open, and the way each is resolved in practice.

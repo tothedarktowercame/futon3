@@ -8,49 +8,84 @@
       "short": "Generate the campus",
       "layer": 0,
       "source": "generate-the-campus-with-a-small-cascade.flexiarg",
-      "page_target": "cascade-pattern-fit"
+      "ui_fit": {
+        "target": "map",
+        "relation": "describes-whole",
+        "standing": "direct",
+        "because": "The map is the whole generated campus: halls, rooms and the governed objects inhabiting them."
+      }
     },
     {
       "id": "cascade-live/record-at-the-act",
       "short": "Record at the act",
       "layer": 1,
       "source": "record-at-the-act.flexiarg",
-      "page_target": "step-ACT"
+      "ui_fit": {
+        "target": "map-key",
+        "relation": "renders-recorded-standing",
+        "standing": "direct",
+        "because": "The map legend explains the recorded standing projected onto each room and object."
+      }
     },
     {
       "id": "cascade-live/no-work-done-on-its-authors-word",
       "short": "Independent review",
       "layer": 2,
       "source": "no-work-done-on-its-authors-word.flexiarg",
-      "page_target": "band-assurance"
+      "ui_fit": {
+        "target": "cascade-demo-admission",
+        "relation": "may-govern-admission-review",
+        "standing": "tentative",
+        "because": "The admission example refuses an unsupported benefit, but the page does not yet show that every new mission receives independent review."
+      }
     },
     {
       "id": "cascade-live/unattended-work-waits-at-a-named-point",
       "short": "Named waiting points",
       "layer": 2,
       "source": "unattended-work-waits-at-a-named-point.flexiarg",
-      "page_target": "gap-index"
+      "ui_fit": {
+        "target": null,
+        "relation": "not-yet-projected",
+        "standing": "unmapped",
+        "because": "Cascade Live has no dedicated view that gathers named waits, their reasons and their resumption conditions."
+      }
     },
     {
       "id": "cascade-live/every-claim-points-at-a-source",
       "short": "Claims point to sources",
       "layer": 3,
       "source": "every-claim-points-at-a-source.flexiarg",
-      "page_target": "cascade-registry"
+      "ui_fit": {
+        "target": "page-promises",
+        "relation": "grounds-source-strip",
+        "standing": "direct",
+        "because": "The page-promises strip exposes the sources, hashes, ages and external verdict behind the rendered claims."
+      }
     },
     {
       "id": "cascade-live/derive-priorities-from-the-record",
       "short": "Derive priorities",
       "layer": 4,
       "source": "derive-priorities-from-the-record.flexiarg",
-      "page_target": "step-SELECT"
+      "ui_fit": {
+        "target": "step-SELECT",
+        "relation": "describes-selection-view",
+        "standing": "direct",
+        "because": "The Choose card shows the current selection machinery and the records it consumes."
+      }
     },
     {
       "id": "cascade-live/declare-the-causal-reading-separately",
       "short": "Declare causal readings separately",
       "layer": 4,
       "source": "declare-the-causal-reading-separately.flexiarg",
-      "page_target": "cascade-pattern-fit"
+      "ui_fit": {
+        "target": "pbloom-collaboration-exhibit",
+        "relation": "constrains-causal-exhibit",
+        "standing": "partial",
+        "because": "The collaboration exhibit separates realised, prospective and uncertified benefit claims, while the general causal interpretation remains unfinished."
+      }
     }
   ],
   "edges": [
@@ -116,5 +151,10 @@
     }
   ],
   "standing": "draft-for-meaning-review",
-  "boundary": "These edges state how the patterns compose for this Cascade Live design. They are not causal arrows and do not claim that a benefit occurred."
+  "boundary": "These edges state how the patterns compose for this Cascade Live design. They are not causal arrows and do not claim that a benefit occurred.",
+  "ui_fit_contract": {
+    "fields": ["target", "relation", "standing", "because"],
+    "standing_vocabulary": ["direct", "partial", "tentative", "unmapped"],
+    "rule": "A clickthrough exists only when target names an element rendered by Cascade Live. Unmapped is shown as a visible interface gap, never replaced with a convenient target."
+  }
 }

@@ -15,6 +15,12 @@ patterns. Read `declare-the-causal-reading-separately.flexiarg` beside it: Diagr
 causal graph is a partial, explicitly owned interpretation of the generative cascade, not
 another name for it.
 
+`cascade-composition-v1.json` is the first machine-readable composition of the seven
+current patterns. Its edges are typed design relations with a short reason: they say how
+one pattern supplies, constrains or establishes another in this design. They are not
+causal arrows. The file is deliberately marked `draft-for-meaning-review`; correcting an
+edge changes the diagram rather than leaving a hand-drawn relation behind.
+
 `cascades/` covers deriving a slice of the library at query time; `cascade-construction/`
 covers building a cascade for a problem. This directory describes what Cascade Live
 itself is for: the tensions FUTON holds open, and the way each is resolved in practice.

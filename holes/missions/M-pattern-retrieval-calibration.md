@@ -1021,6 +1021,38 @@ P-1 is complete only if all of the following hold:
    *Doubled, unrationalised* to *Single by construction* (per
    D-7).
 
+### D-12. P-8 canonical calibration reader (2026-12-20)
+
+The reproducible reader now exists at
+`futon3a/src/futon/retrieval/calibration.clj`, beside the retrieval
+surface it measures.  It consumes
+`:retrieval-calibration-input-v0` containing durable `retrieval-hit`
+records and emits `:retrieval-calibration-report-v0` with baseline
+and reweighted top-three best-hit rates.
+
+The reader enforces the four selected calibration patterns rather
+than treating their checks as report prose:
+
+- it returns `:insufficient` below 30 HITs;
+- every counted HIT must carry both the pre-retrieval candidate packet
+  (including both ranks) and the post-adjudication decision;
+- the reweighting-fit timestamp must be later than every label, so the
+  metric cannot create its own ground truth; and
+- rates are recomputed over ordered HIT prefixes.  A final-prefix move
+  above the declared tolerance is reported as `:transient`, never as
+  `:calibratable`.
+
+`futon.retrieval.calibration-test` exercises a 30-HIT positive case
+and the exact named failures: 29 HITs, a missing post witness, labels
+that do not precede fitting, and an unstable observation horizon.  It
+also verifies that input order does not change the report.
+
+No production `retrieval-hit` corpus exists yet in the repositories
+surveyed for this DERIVE step.  Therefore this lands the canonical
+reader but does not produce the P-8 calibration artifact and does not
+close the final acceptance checkbox.  P-3 and P-4 still owe the real
+records that the reader deliberately refuses to synthesize.
+
 ## Acceptance checklist (2026-09-30)
 
 - [x] `futon3a/src/futon/flexiarg/projection.clj` is the single parser and passes the heterogeneous-root, anchored-metadata, malformed-pattern, and deterministic-artifact checks in D-11.

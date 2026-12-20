@@ -36,6 +36,9 @@
     - evidence: per gate change, the admitted-population number; per run, target provenance; count of live-path reads of prepared lists (should be zero); façade findings by date and entry point.
     - evidence-shape: {:gate-id :kw, :live-items :int, :admitted :int, :admitted-ids [:string], :prepared-readers :int, :target-provenance (:live-field | :prepared)}
 
+  + GENERALISES:
+    The War Machine is the instance, not the scope. The same rule holds for any application in the stack: a paper pipeline shown on chosen papers, a memory store demonstrated on seeded memories, a pattern loop scored on turns picked for it, a client tested only against a private host. In each, ask what live population the thing admits, name the provenance of whatever a claim ran on, and make the prohibition a check. The workspace instructions carry the general form (`~/code/CLAUDE.md`, `~/code/AGENTS.md`, section "Live means live — no façades").
+
   + DOES-NOT-APPLY:
     Unit-test fixtures that are named as fixtures and never reachable from the live click path. The Facade design pattern in the Gang of Four sense (a simple interface in front of a working subsystem) is not what this pattern prohibits; what is prohibited is an interface with nothing live behind it, presented as the thing itself.
 

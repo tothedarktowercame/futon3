@@ -21,6 +21,7 @@
   + THEN:
     (1) Fix the THEOREM statement first; route it through an explicitly adversarial reader instructed to verify each named term against a real record before sign-off. (2) Prove steps strictly in order; repairs happen inside the sub-steps of the step that needs them. (3) A step is proved exactly when its CHECK runs and passes and the result is recorded under the step with the commit, click id or record path — "merged", "tests green", "receipt written" do not prove a step. (4) Keep a per-step FAILURES log; entries are never deleted. (5) Running the machine and advancing the proof stay separate — the proof's order is never a rule against running. (6) When a check shows the statement overclaimed, amend the STATEMENT with a dated FALSIFIED/SCOPE clause, never silently edit history.
 
+    ?evidence(adaptation): turn-XPsgEd — I checked the runbook's claims about each APK against real records (signing certificates, the 12-13 hash file, phone2's notes) before any install step, instead of reviewing its narrative.
   + BECAUSE:
     The statement is the only thing the steps can collectively establish, so its correctness is the highest-leverage review target — and the cheapest to check BEFORE work: verifying that each named term appears in a real record is minutes, against weeks of steps resting on an unsupplied term. Check-pass-plus-recorded-commit makes "proved" a mechanical, auditable predicate, so proof status survives agent turnover; the immutable failure log keeps the proof's epistemics honest under pressure to close.
 

@@ -1,0 +1,49 @@
+@flexiarg war-machine/facade-considered-harmful
+@title Façade Considered Harmful — Live Means Live
+@sigils [🎭/禁]
+@keywords facade, live-field, whitelist, prepared-target, declared-target, hand-admitted, demonstration, provenance, admitted-population, gate-review
+@audience War Machine builders and reviewers (Claude and Codex seats), mission authors, anyone reporting that the machine "works"
+@references [war-machine/operational-not-decorative war-machine/ideal-actual-gap war-machine/advanceability process/reflexivity-failure-in-a-gate problems/facade-instead-of-validated-efe-model]
+@tone imperative
+@style pattern
+
+! conclusion: The War Machine reads, selects from, is gated on, and is demonstrated on the LIVE field and nothing else. A whitelist, a prepared target, a hand-declared source file, a fixed list of "runnable" things, or a result on previously selected missions is a façade: it shows an interface working with nothing real behind it. Do not build one, do not accept one in review, and do not report one as evidence. Before accepting any rule that admits or refuses work, state how many items of the live field it admits today.
+
+  + context: The War Machine is meant to choose among all unfinished missions, excursions and tickets, do work on the one it chose, and learn from the result. Joe has to explain to other people how it works and has said since August 2026 that he will not present a façade. The stack nevertheless contains artifacts from earlier stages that look authoritative: hand-authored target declarations, admitted lists, fixtures promoted to "production" so that a standing test would pass.
+
+  + IF:
+    You are building, reviewing or reporting on any part of the War Machine that decides what may be selected, what may reach an author, what counts as done, or what a run demonstrates — and somewhere within reach there is a small set of targets, sources or cases that someone prepared.
+
+  + HOWEVER:
+    The prepared set is always the easiest thing to wire to. It has locators, declarations and passing tests; the live field has missions written by people for people, with gaps. A lookup asked "where is X declared?" finds the prepared set and stops. A gate built on that lookup then admits only the prepared set, its tests are green, and a run through it "works". Each such step is locally reasonable and is requested or accepted by someone who was not shown the earlier instances, because the instruction against it lives in session memory and chat history that the next seat does not load. So the façade is rebuilt at a new entry point: one admitted mission (September), a list of five targets (September), a whitelist of four (November), Lean theorem counts read as assurance (December), six precomputed selection cascades (December), an acceptance gate that only four September files could satisfy (20 December).
+
+  + THEN:
+    1. LIVE MEANS LIVE. Selection candidates, wants, acceptance, observations, priors and demonstration targets come from the live field as it is at the time of the click. A hand-authored target or source file is history; it is not selectable, not an authority, and not a demonstration target.
+    2. STATE THE ADMITTED POPULATION. Any change that adds or tightens a gate, refusal, readiness check, lookup or default must come with a number measured on the live field: of N live items, how many pass today, and which. A rule that admits zero, or only prepared items, is a defect whatever its tests say. The reviewer asks for this number before reading the tests.
+    3. NAME PROVENANCE IN EVERY CLAIM. A statement that a run, click or check "works" names the target and where it came from (mission-derived from the live field at revision R, or prepared). A result on a prepared target is reported as such and is not evidence that the machine works.
+    4. WHEN THE LIVE FIELD CANNOT SATISFY A RULE, THAT IS THE FINDING. If no live mission states a checkable acceptance, say so and take it to the mission owner; do not route the machine to the few items that do, and do not write the missing thing yourself to make a run pass.
+    5. TRACE AND CLOSE. On finding a façade, trace how it entered (commit, date, stated reason), list every reader on the live path, and close it so it cannot be read again: remove the readers, then add a check that fails if the live path reads a prepared list. Retiring the file while leaving a reader is not closing it.
+    6. MAKE IT MECHANICAL. The prohibition is carried by a check that runs (a test over the live click path and a specification clause read against the click), not by agents remembering it.
+
+  + BECAUSE:
+    A façade is worse than a visible gap. A gap says "this does not work yet"; a façade says "this works" and is believed until someone looks behind it, usually at the worst time. Every hour spent tuning, measuring or certifying a machine that runs on prepared targets is spent on the wrong object, and every report built on it has to be withdrawn. The cost falls on the person who has to stand behind the claim in public. And because each instance is locally reasonable, it recurs unless the rule is stated generally, loaded by every seat, and enforced by a check rather than by recollection.
+
+  + NEXT-STEPS:
+    - Put the general rule (THEN 1-3) in the workspace instructions every seat loads (`~/code/CLAUDE.md`, `AGENTS.md`); session memories did not carry it across seats.
+    - Trace and close `futon2/resources/wm/cascade-sources/` (see INSTANCES): reader inventory, replacement from the live field for anything a live mission still takes from it, removal, and a standing test that the live click path and the pre-click preview read no hand-authored target list.
+    - Specification: the row OUTER-FACADE-PROHIBITED (Joe, 2026-11-01) is OPEN in `futon2/holes/labs/wm-contract/criteria-completeness-deficits.tsv`; its Lean branch (`outer-facade-prohibited` in mathlib4) and export (`outer-facade-export` in futon2) were superseded and never merged. State the clause over the whole click (selection, acceptance, demonstration), not outer selection only, and read it against each run.
+    - Health chart: record target provenance per run; count façade findings by entry point.
+    - evidence: per gate change, the admitted-population number; per run, target provenance; count of live-path reads of prepared lists (should be zero); façade findings by date and entry point.
+    - evidence-shape: {:gate-id :kw, :live-items :int, :admitted :int, :admitted-ids [:string], :prepared-readers :int, :target-provenance (:live-field | :prepared)}
+
+  + DOES-NOT-APPLY:
+    Unit-test fixtures that are named as fixtures and never reachable from the live click path. The Facade design pattern in the Gang of Four sense (a simple interface in front of a working subsystem) is not what this pattern prohibits; what is prohibited is an interface with nothing live behind it, presented as the thing itself.
+
+  + INSTANCES:
+    - 2026-09-05, Joe: "Right now the paper is looking like a facade over a facade."
+    - 2026-09-17..22: `futon2/resources/wm/cascade-sources/` created (commits 8e3fde409 "First declared production cascade target … hand-admitted interpretation/construction. Standing test … now passes on production judge", cc0c36731 "A second declared target, and the tick can now see it", e4a6084d4, 6592c58b7, 22b1971c8). Five hand-authored target files; still read on the live path in December by `full_loop_runner.clj`, `full_loop_runtime.clj`, `target_field.clj`, `candidate_derivations.clj`, `wm/construction_inputs.clj` and others.
+    - 2026-09-29/30, Joe: the WM must range over all unfinished missions, excursions and tickets; "The number of missions being chosen from is one, that was the first facade that I noticed."
+    - 2026-11-01, Joe: "this is exactly the kind of façade that I began a quest to fight 2 or 3 months ago. Lean should prohibit it just the same as prohibiting a whitelist of 4 missions." Row OUTER-FACADE-PROHIBITED added (futon2 17e67b84e); implementation branches not merged.
+    - 2026-12-07, Joe: Lean existence, builds and theorem counts are a façade until read against the click.
+    - 2026-12-13, Joe: "'six selection cascades can run' is the kind of façade that I am making it my mission to eliminate."
+    - 2026-12-20: reviewing codex-23's pre-click readiness work, claude-67 asked three times for an acceptance refusal without asking where a live mission's acceptance is declared. The gate built (futon2 e105c45a4, 722ce5d18, c0d563dbf, 15105f1bc) looked declarations up in `cascade-sources/`; only four September targets could pass; claude-67 relayed "4 of 4 targets have a declaration" without looking at what was counted. Joe: "THIS IS NOT OK … I see no reason to use anything but the live field ever." The 31 live-field runs of 12-15..12-20 (0 wants reached) are the honest baseline; a click on a September target would not have been.

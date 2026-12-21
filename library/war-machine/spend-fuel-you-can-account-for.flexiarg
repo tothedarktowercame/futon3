@@ -1,0 +1,33 @@
+@flexiarg war-machine/spend-fuel-you-can-account-for
+@title Spend Fuel You Can Account For
+@sigils [⛽/度]
+@keywords fuel, budget, tokens, cost, stopping, polishing, depth-first, termination, hard-cap, efficiency, phase-revisit
+@audience War Machine builders; authors and reviewers working a mission; anyone setting budgets for agent work
+@references [control/agential-efficiency-measurement war-machine/want-is-a-preference-over-observations aif/temporal-depth-beyond-greedy]
+@tone imperative
+@style pattern
+
+! conclusion: Every open-ended activity in a mission (surveying, re-reading, splitting a problem, revisiting a phase) spends from a budget measured in the tokens it actually costs. Two things stop it: the model's own judgment that further spending buys little, and a declared hard cap that holds whatever the model believes. Running out is its own result, reported with what was found. The cost of checking a step is part of the step and cannot be skipped to save fuel.
+
+  + context: Joe, 2026-12-21: "we simply don't have fuel to fund an unlimited polishing of MAP", and on tying fuel to token cost: "this would basically incentivise the machine to be efficient with tokens in its strategy." War Machine run records already carry token usage per job and phase.
+
+  + IF:
+    A step could continue indefinitely: there is always more to survey, one more refinement, one more level to descend.
+
+  + HOWEVER:
+    Agents polish small local solutions and take depth-first dives into large spaces. Both happen when the agent's own sense of what the next step is worth is poor, which is also when a learned model's estimate is poor. A budget that only exists in the model's estimate therefore fails exactly when it is needed. And a machine rewarded for spending less will find the cheapest way to look finished, which is to skip the check.
+
+  + THEN:
+    1. Denominate fuel in measured token cost, allocated downward: a budget for the mission, a share for the current phase, a share for each step.
+    2. Keep two kinds of fuel apart. Where a recursion has a measure that guarantees it ends, fuel is only a device for proving that, and more fuel never changes the answer. Where there is no such measure, fuel is a real limit and the answer depends on it.
+    3. Score a step by what it is expected to close or clarify for what it costs, given what remains. Early, looking around is worth it; near the end, only steps that can still close something are.
+    4. Declare a hard cap with the operator's authority. It is a parameter, not a default.
+    5. When fuel runs out, return what was found and say at which phase it ran out. This is not "done" and not "blocked".
+    6. Count the reviewer's and the instrument's cost in the step. A step without its independent observation has produced nothing, however little it cost.
+    7. Record each place the hard cap was hit. Each is a case where the model's estimate was wrong, and is the data for tuning both.
+
+  + BECAUSE:
+    A hard bound gives termination without trusting the model; the model's own stopping gives efficiency once it has learned. Measured cost makes the budget something the run can account for line by line, so a claim that the machine is economical can be checked against its records.
+
+  + DOES-NOT-APPLY:
+    Fuel bounds how long something goes on. It does not say who may resolve a question, how reliable an instrument is, or whether a well-formed account is true.

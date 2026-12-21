@@ -1,0 +1,35 @@
+@flexiarg war-machine/want-is-a-preference-over-observations
+@title A Want Is a Preference Over Observations; the Instrument Is Separate
+@sigils [🎯/觀]
+@keywords want, preference, observation, instrument, reliability, checkbox, acceptance, mission-text, breadcrumb, residual, reviewer
+@audience War Machine builders, authors and reviewers; anyone deciding what counts as a mission being done
+@references [war-machine/facade-considered-harmful war-machine/ideal-actual-gap aif/no-self-certification futon-theory/mission-lifecycle]
+@tone imperative
+@style pattern
+
+! conclusion: State what a mission wants as something that could be observed if it were done, and keep that apart from the instrument that observes it. The mission text is the authority and is read at the time of work. A checklist row is one observation of the mission, never the whole statement of what it wants. Give each instrument a stated reliability; an observation made by the author of the work has low reliability and does not decide the outcome.
+
+  + context: In active inference a want is a prior preference over observations. The War Machine until December 2026 took the open checkbox rows of a mission file as its wants and asked at close whether each row read as ticked. Design record: `futon2/holes/excursions/E-wm-lifecycle-breadcrumbs.md`.
+
+  + IF:
+    You are deciding what a mission wants, what a click should work on, or whether work on a mission achieved anything.
+
+  + HOWEVER:
+    A list of rows is easy to carry and easy to test for. Once it is carried, the machine stops reading the mission, and the list becomes a received opinion that can drift from the mission it came from. One bounded commit almost never ticks a whole row, so real work is recorded as nothing. And a box can be ticked by whoever did the work.
+
+  + THEN:
+    1. Read the mission text at the time of work, pinned to its content hash. A reading goes stale when the text changes.
+    2. Record what the reading finds as residuals: what is still missing, citing the lines it rests on, and who can resolve each (an agent, or the operator).
+    3. Keep two kinds of thing apart. Wants are few, are preferences, and belong to the mission's owner. Residuals and breadcrumbs are many, are beliefs about where the mission stands, and are revised on re-reading.
+    4. For every observation, name the instrument and its reliability: a script run at a pinned commit, a reviewer's judgment, a ticked box. The reviewer judges; the author's own note does not decide.
+    5. At close, record the belief before, the observation, and the belief after. Do not reduce this to a label.
+    6. When a residual can only be resolved by the operator, the result of the click is a typed return to the operator, not work.
+
+  + BECAUSE:
+    The preference and the instrument fail in different ways. A wrong preference means working toward the wrong thing; an unreliable instrument means believing something happened that did not. Keeping them apart lets each be corrected. It also gives a graded account of progress with no invented scale: how far the belief about the mission moved, on what evidence.
+
+  + INSTANCES:
+    - 2026-12-20, run `512e33df`, `M-descriptive-essay-of-the-stack`: three checklist rows became the wants; the author committed a four-claim executable alignment check and wrote a receipt under row 223; no box was ticked; the close recorded all three wants as untouched and the pattern update recorded zero uses. A reading of the same mission text found eight residuals, three of them resolvable only by Joe.
+
+  + DOES-NOT-APPLY:
+    A checklist may remain in a mission file as something people read and as one observation the machine takes. What is ruled out is treating it as the complete account of what the mission wants.

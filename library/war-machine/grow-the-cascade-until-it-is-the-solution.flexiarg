@@ -1,0 +1,33 @@
+@flexiarg war-machine/grow-the-cascade-until-it-is-the-solution
+@title Grow the Cascade Until It Is the Solution
+@sigils [🌱/成]
+@keywords cascade, solution, holes, mission-lifecycle, MAP, DERIVE, VERIFY, forward-model, prior-episodes, lore, causal-analysis, DiagramProver
+@audience War Machine builders; authors and reviewers working a mission through its lifecycle
+@references [forward-model/the-forward-model-is-a-pattern-cascade futon-theory/mission-lifecycle war-machine/want-is-a-preference-over-observations war-machine/spend-fuel-you-can-account-for problems/g-over-cascade-is-undefined]
+@tone imperative
+@style pattern
+
+! conclusion: Do not build a cascade as a guide to solving the mission in one shot and then set it aside. Keep the mission's cascade and grow it, one judged step at a time, until it describes the solution with no holes left; that is when the design is done, and building it should then need little invention. Choose each step by imagining forward what it leads to. Afterwards, read from the finished cascade which early findings the solution rests on, and use that to decide what to look for next time.
+
+  + context: Joe, 2026-12-21: "rather than building up a big cascade that we then refer to as a Guide to Oneshotting the Solution, we keep building the cascade up until it actually describes the solution, and then we know we're done." The mission lifecycle (`futon4/holes/mission-lifecycle.md`) already orders the work: IDENTIFY, MAP, DERIVE, ARGUE, VERIFY, INSTANTIATE, DOCUMENT.
+
+  + IF:
+    You are working a mission whose gap has been identified and whose solution is not yet known.
+
+  + HOWEVER:
+    A cascade built fresh for each click is forgotten at the end of it, so each click starts from the same statement of the problem. Value assigned backward from a final result reaches early steps weakly and late. And a description with no holes is not yet a thing that works.
+
+  + THEN:
+    1. IDENTIFY states the gap. MAP gathers what is available, including earlier episodes that tackled similar gaps; this is the prior for how the work will go.
+    2. In DERIVE and ARGUE, each pattern application fills a hole in the cascade or exposes smaller ones. Store the cascade with the mission, pinned to the mission text and the pattern library, and re-check it when either changes.
+    3. VERIFY is the check that no holes remain and that the account answers the gap. The reviewer judges it.
+    4. INSTANTIATE carries the description out. The observation that the thing works comes from an instrument at this point, not from the cascade being complete.
+    5. Choose steps forward: prefer the step the model expects to make later steps cheaper and more certain. Do not wait for a final result to tell you an early step was good.
+    6. When a mission closes, read from its finished cascade which early findings the solution depends on. This shows what was used, not what was necessary. Feed it back as what to look for first in later missions, and keep detailed re-readings of completed missions as the episodes MAP retrieves.
+    7. Growth spends fuel. A split that closes nothing costs fuel and counts as no progress.
+
+  + BECAUSE:
+    A stored, growing cascade gives the next click somewhere to start, gives "done" a meaning with no checklist in it, and makes the route from an early idea to the solution a recorded path that can be inspected. Choosing forward is how active inference handles long gaps between a step and its payoff; analysing finished episodes is how the model that does the imagining improves.
+
+  + DOES-NOT-APPLY:
+    This is not a licence to keep a fixed list of ready-made cascades to pick from (ruled out by Joe, 2026-12-13). The stored cascade is one mission's partial solution, read against the current mission text and library every time it is used.

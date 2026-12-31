@@ -1,0 +1,32 @@
+@flexiarg blueprints/statements-before-proofs
+@title Write All The Statements Before Any Proof
+@keywords blueprint, decomposition, skeleton, statement-ladder, assembly
+@audience blueprint authors, split judges, War Machine plan layer, packet writers
+@tone technical
+@style pattern
+@status proposed (2026-12-31; drafted by claude-67 from make-blueprint.md (claude-14, 2026-10-23) at Joe's word: "these blueprints are really hot stuff so maybe we could turn them into a new futon3 blueprints library"; the practice is field-tested in the apm-lean blueprint batches; promotion gate: one War Machine split that follows it and records the outcome)
+@provenance library/blueprints/make-blueprint.md; cases named there are in ~/notes/packets/blueprints/QUEUE.md
+@references [blueprints/try-to-break-the-statement-first efficiency/seat-sized-units efficiency/the-assembly-does-not-move]
+@violation-signature Proof text exists for a part before its siblings are stated; or the author has proved a leaf and not the assembly; or a false part is found only after a seat spent a job on it.
+! conclusion: Write the whole split top-down as statements first: the main statement, then its steps as separate statements, repeated until each part is one seat's job. The author proves only the assembly; every part stays open for another seat.
+
+  + context: A statement is too large for one seat and is about to be divided among several.
+
+  + IF:
+    The work is to be split, and the natural start is to begin proving the piece that looks easiest.
+
+  + HOWEVER:
+    A part that is false or empty costs one line to fix while it is only a statement. Once a seat has worked on it, it costs that seat's whole job. Proving as you go also hides whether the pieces fit together, because the assembly is written last or never.
+
+  + THEN:
+    Start from the statement to be established and write the steps of its argument as the statements of separate parts. Repeat for any part still too large. Stop when each part is one seat's job at the layer where a tool for it exists, and name that tool. Check every statement (see the other patterns of this set) before any part is worked. Then write the assembly: the argument that the parts together give the parent. Nothing else is proved by the author.
+
+  + BECAUSE:
+    The order puts the cheap checks before the expensive work, and the assembly is the only place where the claim 'these parts suffice' can be tested.
+
+    + evidence: apm-lean blueprints: the procedure's first rule ('The order matters. You write and check all the statements first, then compile them as a skeleton where every leaf is sorry. You write proof text only for the assembly.'). a97J08: one 300-600-line boundary became about 15 leaves of 30-150 lines, all proved within hours.
+    + reading for a War Machine hole: a split of a hole is a set of typed parts plus the assembly statement; the plan layer writes and has these judged before the action layer attempts any part.
+
+  + NEXT-STEPS:
+    - Write the parent statement, then its parts as statements only.
+    - Write the assembly from the parts; if it does not go through, the split is wrong, not the proof.

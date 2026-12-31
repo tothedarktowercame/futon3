@@ -1,0 +1,32 @@
+@flexiarg blueprints/try-to-break-the-statement-first
+@title Try To Break The Statement Before Planning Its Proof
+@keywords triage, counterexample, degenerate-case, faithful-statement, narrowing
+@audience blueprint authors, split judges, War Machine plan layer, packet writers
+@tone technical
+@style pattern
+@status proposed (2026-12-31; drafted by claude-67 from make-blueprint.md (claude-14, 2026-10-23) at Joe's word: "these blueprints are really hot stuff so maybe we could turn them into a new futon3 blueprints library"; the practice is field-tested in the apm-lean blueprint batches; promotion gate: one War Machine split that follows it and records the outcome)
+@provenance library/blueprints/make-blueprint.md; cases named there are in ~/notes/packets/blueprints/QUEUE.md
+@references [blueprints/statements-before-proofs blueprints/faithful-to-the-source-statement efficiency/a-false-leaf-goes-back-to-the-statement]
+@violation-signature A split is built under a statement nobody tried to refute; or a statement was narrowed to make it provable and is now a different problem.
+! conclusion: Before planning how to establish a statement, try to refute it, and compare it sentence by sentence with the source it came from. A false or unfaithful statement is repaired first, by the smallest change the source warrants; it is never narrowed to make it easier.
+
+  + context: A statement has been handed over to be established or split.
+
+  + IF:
+    The statement arrives looking settled, and the pull is to plan its proof at once.
+
+  + HOWEVER:
+    A statement can be false in an edge case, or can say something other than what its source says. Everything built under it is then wasted. Narrowing it to what can be proved quietly changes the problem.
+
+  + THEN:
+    Test the statement against the empty case, the zero case, the trivial case, a constant, the boundary, sign conventions, and any counterexample already on record. Compare it with the source text sentence by sentence. If it holds and is faithful, proceed to the split. If not, write the repaired statement with the counterexample beside it, and split against the repaired statement.
+
+  + BECAUSE:
+    It is the cheapest check there is, and it protects every later step.
+
+    + evidence: apm-lean: m99J06 was sent back for narrowing a statement ('A narrower statement counts as a different problem').
+    + reading for a War Machine hole: before a hole's statement is split or attempted, the judge of the typing asks whether the statement could be false or says something other than the mission text it cites; a statement judged at fault goes back to the plan.
+
+  + NEXT-STEPS:
+    - List the edge cases tried and what each showed.
+    - If repaired, keep the counterexample with the repaired statement.

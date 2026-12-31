@@ -1,0 +1,31 @@
+@flexiarg blueprints/faithful-to-the-source-statement
+@title Nothing The Source States Is Dropped, Nothing Is Added
+@keywords leaf-check, faithfulness, hypotheses, definitions
+@audience blueprint authors, split judges, War Machine plan layer, packet writers
+@tone technical
+@style pattern
+@status proposed (2026-12-31; drafted by claude-67 from make-blueprint.md (claude-14, 2026-10-23) at Joe's word: "these blueprints are really hot stuff so maybe we could turn them into a new futon3 blueprints library"; the practice is field-tested in the apm-lean blueprint batches; promotion gate: one War Machine split that follows it and records the outcome)
+@provenance library/blueprints/make-blueprint.md; cases named there are in ~/notes/packets/blueprints/QUEUE.md
+@references [blueprints/try-to-break-the-statement-first]
+@violation-signature A hypothesis in the source is missing from the split, or a definition used quietly omits a condition; or a hypothesis appears that the source never states.
+! conclusion: The split's hypotheses are exactly the source's: nothing the source states is dropped or weakened, and nothing it does not state is added. Definitions are checked for conditions they quietly leave out.
+
+  + context: A statement is being carried from its source text into formal parts.
+
+  + IF:
+    Formal definitions are picked for convenience and read as if they meant the source's words.
+
+  + HOWEVER:
+    A definition can omit a condition the source relies on, and an added hypothesis makes the result a different one.
+
+  + THEN:
+    Compare each hypothesis and each definition used with the source, sentence by sentence. Note every difference and remove it, or state it as an explicit, justified change.
+
+  + BECAUSE:
+    What is finally established must be the thing that was asked for.
+
+    + evidence: apm-lean: in m95A03 IsMinOn carried no membership condition.
+    + reading for a War Machine hole: the statement typed for a hole cites passages of the mission text; the judge checks that the statement says what those passages say, no less and no more.
+
+  + NEXT-STEPS:
+    - List each source sentence and the hypothesis or definition that carries it.

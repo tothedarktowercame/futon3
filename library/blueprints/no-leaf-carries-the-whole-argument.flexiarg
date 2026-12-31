@@ -1,0 +1,31 @@
+@flexiarg blueprints/no-leaf-carries-the-whole-argument
+@title No Part Carries The Whole Argument
+@keywords leaf-check, overloaded-leaf, split-failure
+@audience blueprint authors, split judges, War Machine plan layer, packet writers
+@tone technical
+@style pattern
+@status proposed (2026-12-31; drafted by claude-67 from make-blueprint.md (claude-14, 2026-10-23) at Joe's word: "these blueprints are really hot stuff so maybe we could turn them into a new futon3 blueprints library"; the practice is field-tested in the apm-lean blueprint batches; promotion gate: one War Machine split that follows it and records the outcome)
+@provenance library/blueprints/make-blueprint.md; cases named there are in ~/notes/packets/blueprints/QUEUE.md
+@references [blueprints/statements-before-proofs efficiency/seat-sized-units efficiency/name-the-piece-that-is-not-one-turn]
+@violation-signature One part of a split is as hard as the parent; the other parts are bookkeeping.
+! conclusion: For each part ask what a seat holding only that part must establish. If the answer is 'the parent', the split has failed and is redone.
+
+  + context: A split has been stated and its parts look to be of different weights.
+
+  + IF:
+    A split can look tidy while one part silently contains the entire difficulty.
+
+  + HOWEVER:
+    Then nothing has been made more doable, though the count of parts went up.
+
+  + THEN:
+    Ask of every part: given only this statement and the definitions, what must be proved? If one part's answer is the whole theorem, split that part again or restate the split. A part that is honestly too large is marked as such and named (see efficiency/name-the-piece-that-is-not-one-turn), not hidden among ordinary parts.
+
+  + BECAUSE:
+    The purpose of a split is that each part be one seat's job; a part that is the parent in disguise defeats it.
+
+    + evidence: apm-lean: a97J08 G2 carried the Jordan argument; in t00A04 a universe bridge restated all of F with no hypothesis supplying the known case.
+    + reading for a War Machine hole: this is the test of whether a split raises feasibility: if one part is as hard as the parent, the belief that all parts can be done is no higher than the belief in the parent was.
+
+  + NEXT-STEPS:
+    - Per part, write one line: what a seat holding only this must show.

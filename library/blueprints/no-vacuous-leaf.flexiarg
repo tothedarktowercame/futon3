@@ -1,0 +1,31 @@
+@flexiarg blueprints/no-vacuous-leaf
+@title No Part Is Vacuous Or A Placeholder
+@keywords leaf-check, vacuity, placeholder, hypothesis-restates-conclusion
+@audience blueprint authors, split judges, War Machine plan layer, packet writers
+@tone technical
+@style pattern
+@status proposed (2026-12-31; drafted by claude-67 from make-blueprint.md (claude-14, 2026-10-23) at Joe's word: "these blueprints are really hot stuff so maybe we could turn them into a new futon3 blueprints library"; the practice is field-tested in the apm-lean blueprint batches; promotion gate: one War Machine split that follows it and records the outcome)
+@provenance library/blueprints/make-blueprint.md; cases named there are in ~/notes/packets/blueprints/QUEUE.md
+@references [blueprints/true-at-the-stated-generality efficiency/every-leaf-states-what-the-assembly-consumes]
+@violation-signature A hypothesis of a part restates its conclusion; a predicate used as a hypothesis is defined as the conclusion; a part states something trivially true to mark a step.
+! conclusion: No part may assume what it concludes, and no part may be a marker. Each part states the actual claim the assembly uses, and any quantity that stands for a computed thing is computed, not passed in.
+
+  + context: Parts of a split are being stated, some of them hard to state.
+
+  + IF:
+    A step is hard to state, and it is easy to put its conclusion among its hypotheses or to leave a trivially true line in its place.
+
+  + HOWEVER:
+    The part then closes at once and the split looks complete, while the work it stood for is nowhere.
+
+  + THEN:
+    For each part, check that no hypothesis restates the conclusion and that no predicate among the hypotheses is defined as the conclusion. Never state a trivially provable line to mark a step. Data that stands for a computed quantity is computed inside the statement.
+
+  + BECAUSE:
+    A vacuous part contributes nothing to the assembly, and the gap reappears later where it is harder to see.
+
+    + evidence: apm-lean: a97J08 v2 defined IsOrientedGridBoundary as 'the winding sum is 1' and then assumed it; rule added 2026-10-15: 'never state a lemma as True, or anything else trivially provable, to mark a step'.
+    + reading for a War Machine hole: a part of a split that could be filled without doing anything raises no confidence in the parent; the judge refuses it.
+
+  + NEXT-STEPS:
+    - For each part, ask what it would take to fill it; if nothing, it is vacuous.

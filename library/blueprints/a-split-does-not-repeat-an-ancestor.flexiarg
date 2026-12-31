@@ -1,0 +1,31 @@
+@flexiarg blueprints/a-split-does-not-repeat-an-ancestor
+@title A New Part Is Not A Repeat Of An Ancestor
+@keywords split, re-split, ancestor, duplicate-work
+@audience blueprint authors, split judges, War Machine plan layer, packet writers
+@tone technical
+@style pattern
+@status proposed (2026-12-31; drafted by claude-67 from make-blueprint.md (claude-14, 2026-10-23) at Joe's word: "these blueprints are really hot stuff so maybe we could turn them into a new futon3 blueprints library"; the practice is field-tested in the apm-lean blueprint batches; promotion gate: one War Machine split that follows it and records the outcome)
+@provenance library/blueprints/make-blueprint.md; cases named there are in ~/notes/packets/blueprints/QUEUE.md
+@references [blueprints/statements-before-proofs efficiency/split-the-partial-not-retry-it]
+@violation-signature A part produced by a split is identical to, or the converse of, a statement some levels up the same tree.
+! conclusion: When splitting a part, read the statements it was split from, all the way up, and compare each new part with every ancestor.
+
+  + context: A part of an earlier split is being split again.
+
+  + IF:
+    Each re-split is done looking only at the part in hand.
+
+  + HOWEVER:
+    A part can reappear lower down as a 'new' piece, and a seat then spends a job on something already stated above, or on its converse.
+
+  + THEN:
+    Before stating new parts, read the ancestors of the part being split. Compare each new statement with each ancestor's. A repeat means the split has gone in a circle and must be redone.
+
+  + BECAUSE:
+    A split that returns to an ancestor has made no progress, whatever its depth.
+
+    + evidence: apm-lean: on t00A01 a split produced a leaf identical to an ancestor three levels up, and a seat spent a job proving the converse.
+    + reading for a War Machine hole: this is the check against endless splitting: a split whose part repeats an ancestor has not made anything more doable and is refused.
+
+  + NEXT-STEPS:
+    - Keep the ancestor statements beside the part being split.

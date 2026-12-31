@@ -1,0 +1,32 @@
+@flexiarg blueprints/true-at-the-stated-generality
+@title Each Part Is True As Stated, At The Generality Stated
+@keywords leaf-check, generality, counterexample, degenerate-case, hypothesis
+@audience blueprint authors, split judges, War Machine plan layer, packet writers
+@tone technical
+@style pattern
+@status proposed (2026-12-31; drafted by claude-67 from make-blueprint.md (claude-14, 2026-10-23) at Joe's word: "these blueprints are really hot stuff so maybe we could turn them into a new futon3 blueprints library"; the practice is field-tested in the apm-lean blueprint batches; promotion gate: one War Machine split that follows it and records the outcome)
+@provenance library/blueprints/make-blueprint.md; cases named there are in ~/notes/packets/blueprints/QUEUE.md
+@references [blueprints/try-to-break-the-statement-first blueprints/no-vacuous-leaf]
+@violation-signature A part is true of the object the author had in mind and false of some object its statement allows.
+! conclusion: For each part, build a counterexample in the most general setting its statement allows, and check the degenerate cases. If the part needs a property of the intended object, add that property as a hypothesis and make the property its own part.
+
+  + context: A split's parts have been stated and are about to be judged.
+
+  + IF:
+    Each part reads as true to its author, who is thinking of the intended object.
+
+  + HOWEVER:
+    Most review rejections were parts true for the intended object and false in the stated generality. The formal language can also change a statement silently (natural subtraction, division by zero, a constant that means something else), so a part can compile and still not say what was meant.
+
+  + THEN:
+    For every part: try the most general object the statement admits; check the empty set, dimension zero, the base of an induction, boundary points, the trivial group; check the casts and conventions written. Record per part which were checked and how. Where a property of the intended object is needed, state it as a hypothesis and give it its own part.
+
+  + BECAUSE:
+    A part that is false cannot be filled, and a seat will find that out only after spending its job.
+
+    + evidence: apm-lean: t00A04 F2, a gluing step over an arbitrary T2 space failed on the open tripod and needed a local-homology hypothesis; WedgePermutationCover failed when two members of a family coincided; a97J08 G1 was false for a missing margin; t02A03 L6b claimed continuity at a point where a ratio was 0/0.
+    + reading for a War Machine hole: the judge of a split gives a verdict on each part's statement; 'true at the stated generality' is the first thing that verdict covers, and it is evidence about whether the part can be done.
+
+  + NEXT-STEPS:
+    - Per part, write the most general case tried.
+    - Turn each needed property into a hypothesis plus a part of its own.

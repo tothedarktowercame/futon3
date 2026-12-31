@@ -1,0 +1,32 @@
+@flexiarg blueprints/the-assembly-closes-from-its-hypotheses
+@title The Assembly Closes From What The Parts Provide
+@keywords assembly, induction, interface, compatibility, case-coverage
+@audience blueprint authors, split judges, War Machine plan layer, packet writers
+@tone technical
+@style pattern
+@status proposed (2026-12-31; drafted by claude-67 from make-blueprint.md (claude-14, 2026-10-23) at Joe's word: "these blueprints are really hot stuff so maybe we could turn them into a new futon3 blueprints library"; the practice is field-tested in the apm-lean blueprint batches; promotion gate: one War Machine split that follows it and records the outcome)
+@provenance library/blueprints/make-blueprint.md; cases named there are in ~/notes/packets/blueprints/QUEUE.md
+@references [blueprints/statements-before-proofs efficiency/the-assembly-does-not-move efficiency/give-the-dependent-piece-its-hypothesis]
+@violation-signature An assembly step meets a case no part covers; or a part packages objects without the maps the next step needs.
+! conclusion: For each step of the assembly, check that the parts' conclusions cover every case the step meets, and that anything a part packages carries the maps and compatibilities its consumer uses.
+
+  + context: The parts are stated and the assembly is being written from them.
+
+  + IF:
+    The parts are each fine alone, and the assembly is described in a phrase such as 'by finite induction'.
+
+  + HOWEVER:
+    The hidden difficulty of a split is often in the assembly: a case the induction reaches that no hypothesis applies to, or an interface that gives objects without the link the consumer needs.
+
+  + THEN:
+    Write the assembly out. For each step list the cases it meets and the part that covers each. Where a part hands over a packaged object, check that the consumer's hypotheses about specific maps can reach it; if not, add the compatibility to the part's statement. Witnesses are passed in as parameters, not re-obtained from a sibling's existence claim.
+
+  + BECAUSE:
+    The assembly is the claim that the parts suffice. If it does not close, the split does not establish the parent however many parts are filled.
+
+    + evidence: apm-lean: t00A04 F3 was 'finite induction over charts' whose intersections were compact but not convex, so no hypothesis applied and a whole step was hidden there; CCSH's HasStandardCover gave equivalences with no link to boundaryMap, so its consumer's hypotheses could not be used; t00A01 destructured an opaque existence claim from a sibling.
+    + reading for a War Machine hole: the assembly is what a split of a hole carries besides its parts; the judge's verdict on it is the main evidence that the split makes the parent doable.
+
+  + NEXT-STEPS:
+    - Write the case list for each assembly step.
+    - For each packaged object, name the map its consumer uses and where the part provides it.

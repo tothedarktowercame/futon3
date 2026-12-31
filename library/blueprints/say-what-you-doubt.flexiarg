@@ -1,0 +1,31 @@
+@flexiarg blueprints/say-what-you-doubt
+@title Say What You Doubt, And Keep A Doubted Part Out Of The Queue
+@keywords doubt, report, confidence, queue
+@audience blueprint authors, split judges, War Machine plan layer, packet writers
+@tone technical
+@style pattern
+@status proposed (2026-12-31; drafted by claude-67 from make-blueprint.md (claude-14, 2026-10-23) at Joe's word: "these blueprints are really hot stuff so maybe we could turn them into a new futon3 blueprints library"; the practice is field-tested in the apm-lean blueprint batches; promotion gate: one War Machine split that follows it and records the outcome)
+@provenance library/blueprints/make-blueprint.md; cases named there are in ~/notes/packets/blueprints/QUEUE.md
+@references [blueprints/true-at-the-stated-generality efficiency/review-the-decomposition-before-dispatch]
+@violation-signature A part its author was unsure of went out with the rest; or a split was reported with no statement of confidence.
+! conclusion: For each part record which checks were made and how. A part its author cannot convince themself is true is named in plain words and kept out of the queue. The reply ends with what the author doubts.
+
+  + context: A split is being reported to whoever will dispatch its parts.
+
+  + IF:
+    A split is ready except for one or two parts the author is unsure of, and it is tempting to send everything.
+
+  + HOWEVER:
+    A doubted part sent out silently costs a seat's job and tells nobody where the weak point was.
+
+  + THEN:
+    With the list of parts send, per part, one line of the checks made; the size estimate; what it depends on; and the doubts. Order the queue easiest first. Parts over the size of one job are split again or marked as needing a missing foundation.
+
+  + BECAUSE:
+    The author's doubt is information the judge and the dispatcher cannot get any other way, and it is cheapest to act on before work starts.
+
+    + evidence: apm-lean: the procedure's Step 3 ('If you cannot convince yourself that a leaf is true, say so in plain words and keep it out of the queue') and Step 6 (the reply ends with 'what you doubt').
+    + reading for a War Machine hole: the proposer of a split rates its confidence per part; that rating and the judge's verdict are what say whether the split raises feasibility.
+
+  + NEXT-STEPS:
+    - End every split report with a doubts line, even if it is 'none'.

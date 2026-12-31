@@ -1,0 +1,31 @@
+@flexiarg blueprints/the-open-pieces-are-exactly-the-leaves
+@title After The Split, What Is Open Is Exactly The Parts
+@keywords skeleton, compile-gate, open-count, prose-matches-file
+@audience blueprint authors, split judges, War Machine plan layer, packet writers
+@tone technical
+@style pattern
+@status proposed (2026-12-31; drafted by claude-67 from make-blueprint.md (claude-14, 2026-10-23) at Joe's word: "these blueprints are really hot stuff so maybe we could turn them into a new futon3 blueprints library"; the practice is field-tested in the apm-lean blueprint batches; promotion gate: one War Machine split that follows it and records the outcome)
+@provenance library/blueprints/make-blueprint.md; cases named there are in ~/notes/packets/blueprints/QUEUE.md
+@references [blueprints/statements-before-proofs efficiency/the-assembly-does-not-move]
+@violation-signature The skeleton 'only has warnings' but a declaration failed to elaborate; or the count of open pieces differs from the count of parts; or the written description describes an earlier version.
+! conclusion: Check the skeleton mechanically: no errors, the open pieces are exactly the stated parts (count them), the parent depends on open work only through those parts, and the registered parent statement is unchanged. The written description is brought into line with the file.
+
+  + context: The statements and the assembly are written and the split is about to be handed over.
+
+  + IF:
+    A skeleton that compiles with only warnings looks finished.
+
+  + HOWEVER:
+    A declaration that fails can be turned silently into an open piece, so 'only warnings' is not enough. Old paragraphs from an earlier revision mislead the next reader.
+
+  + THEN:
+    Count the errors and require zero. Count the open pieces and require that they are exactly the parts. Check that the parent's dependence on unproved work passes only through the parts. Check the parent statement against its registered form. Delete or rewrite any prose that no longer describes the file.
+
+  + BECAUSE:
+    It is the mechanical proof that the assembly is complete and that the remaining work is the listed parts and nothing else.
+
+    + evidence: apm-lean: Lean turns a declaration that fails to elaborate into sorryAx, so the procedure requires 0 errors and a count of sorry warnings equal to the leaves; stale 'Missing subprogram' text in t00A04 and a stale 'Sard open' note in t96J05 misled readers.
+    + reading for a War Machine hole: after a split the parent hole is open exactly through its parts: it is filled when all of them are, and nothing else is outstanding.
+
+  + NEXT-STEPS:
+    - Record the error count, the open count and the list of parts side by side.

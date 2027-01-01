@@ -164,8 +164,8 @@ Nil means allow any author."
       (progn
         (unless (member 'fubar--modeline-string global-mode-string)
           (setq global-mode-string
-                (append global-mode-string '(fubar--modeline-string))))
-        (setq fubar--modeline-string (or fubar--last-aif-line " fubar:aif=none")))
+                (append (or global-mode-string '("")) '(fubar--modeline-string))))
+        (setq fubar--modeline-string fubar--last-aif-line))
     (setq global-mode-string
           (delq 'fubar--modeline-string global-mode-string))
     (setq fubar--modeline-string nil)))
@@ -562,7 +562,7 @@ If INTERACTIVE is non-nil, bind the HUD to this session."
         fubar--selected-pattern nil
         fubar--candidates nil)
   (setq fubar--last-aif-line nil
-        fubar--modeline-string (if fubar-modeline-mode " fubar:aif=none" nil))
+        fubar--modeline-string nil)
   (message "[fubar] State reset"))
 
 ;;; Chat rooms (MUSN pause-latch + bids)
